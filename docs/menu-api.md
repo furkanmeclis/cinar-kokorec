@@ -58,7 +58,7 @@ Denetim biçimi, fiyat metnini, kategori sayılarını ve yayındaki ürün adre
 3. `priceFormatted`, `count`, `categoryName` ve `phoneHref` saklanmaz, hesaplanır. Tam sayı `330 ₺`, kuruşlu `1.250,50 ₺`.
 4. `slug` şube içinde tektir ve yayınlandıktan sonra değişmez; ürünün adı değişse de aynı kalır. Aynı ürün iki şubede aynı slug'ı taşır, diğer şubedeki fiyat bununla bulunur.
 5. `id` tüm şubelerde tektir ve değişmez. Yeni ürünlerde biçim serbesttir.
-6. Pasif ürün, ürünü kalmayan kategori ve pasif şube çıktıda yer almaz. Pasif ürünün sayfası 404 döner, slug'ı başka ürüne verilmez.
+6. Pasif ürün, ürünü kalmayan kategori, pasif şube ve yayında hiç ürünü kalmayan şube çıktıda yer almaz. Pasif ürünün sayfası 404 döner, slug'ı başka ürüne verilmez.
 7. `description` ve `tagline` boş metin olabilir, `null` olamaz. Diğer metinler doludur.
 8. Görseller kök yolu (`/…`) ya da `https://` ile başlar.
 
