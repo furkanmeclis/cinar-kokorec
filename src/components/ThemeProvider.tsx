@@ -30,6 +30,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setThemeState(mode);
     document.documentElement.setAttribute("data-theme", mode);
     window.localStorage.setItem("cinar-theme", mode);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", mode === "light" ? "#faf6ee" : "#0e0c0a");
+    }
   };
 
   const toggleTheme = () => {

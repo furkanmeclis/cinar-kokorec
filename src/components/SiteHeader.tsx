@@ -55,7 +55,7 @@ export function SiteHeader() {
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           overDarkHero
             ? "bg-gradient-to-b from-[#0e0c0a]/90 via-[#0e0c0a]/55 to-transparent py-4 text-[#f4efe6]"
-            : "bg-theme-canvas/92 backdrop-blur-md border-b border-theme py-2.5 text-theme-ink"
+            : "bg-glass-canvas backdrop-blur-xl hairline-b py-2.5 text-theme-ink"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
@@ -98,7 +98,7 @@ export function SiteHeader() {
             className={`hidden lg:flex items-center gap-1 rounded-full border px-2 py-1.5 backdrop-blur-md ${
               overDarkHero
                 ? "border-white/15 bg-[#171310]/85"
-                : "border-theme bg-theme-card/90"
+                : "border-theme bg-glass-card"
             }`}
           >
             {NAV_LINKS.map((link) => {
@@ -223,7 +223,7 @@ export function SiteHeader() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 flex flex-col bg-theme-canvas/98 px-6 pt-24 pb-8 backdrop-blur-xl lg:hidden">
+        <div className="fixed inset-0 z-40 flex flex-col bg-theme-canvas px-6 pt-24 pb-8 lg:hidden">
           <div className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);

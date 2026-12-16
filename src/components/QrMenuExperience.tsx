@@ -11,7 +11,6 @@ import {
   X,
   Flame,
   Users,
-  Receipt,
   Eye,
   Check,
   Sparkles,
@@ -487,7 +486,7 @@ export function QrMenuExperience({
       )}
 
       {/* Sticky Search & Category Filter Rail */}
-      <div className="sticky top-[60px] z-30 w-full border-b border-theme bg-theme-canvas/95 backdrop-blur-lg">
+      <div className="sticky top-14 z-30 w-full hairline-b bg-glass-canvas backdrop-blur-xl">
         <div className="mx-auto w-full max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8 space-y-3">
           <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             {/* Search Input */}
@@ -806,7 +805,7 @@ export function QrMenuExperience({
               setDrawerOpen(true);
               setWaiterMode(false);
             }}
-            className="ember-glow flex w-full items-center justify-between rounded-full border border-[#e85d04]/60 bg-theme-card/95 px-5 py-3.5 text-theme-ink backdrop-blur-xl transition hover:border-[#ff7b1c]"
+            className="ember-glow flex w-full items-center justify-between rounded-full border border-[#e85d04]/60 bg-glass-card px-5 py-3.5 text-theme-ink backdrop-blur-xl transition hover:border-[#ff7b1c]"
           >
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e85d04] font-mono-tabular text-sm font-extrabold text-[#0e0c0a]">
@@ -848,27 +847,14 @@ export function QrMenuExperience({
                   {waiterMode ? "Garson Sipariş Kartı" : "Masa Hesabım"}
                 </h3>
               </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setWaiterMode((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition ${
-                    waiterMode
-                      ? "bg-[#51af0e] text-[#0e0c0a]"
-                      : "border border-theme bg-theme-card text-theme-ink"
-                  }`}
-                >
-                  <Eye className="h-3.5 w-3.5" />
-                  <span>{waiterMode ? "Normal Mod" : "Garsona Göster"}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDrawerOpen(false)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-theme bg-theme-card text-theme-ink"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Kapat"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-theme bg-theme-card text-theme-ink"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
             {/* Body */}
@@ -884,7 +870,7 @@ export function QrMenuExperience({
                     <span className="font-display text-2xl font-extrabold uppercase">
                       Çınar Kokoreç • {activeBranchData.shortName}
                     </span>
-                    <Receipt className="h-6 w-6 text-[#e85d04]" />
+                    <Flame className="h-6 w-6 text-[#e85d04]" />
                   </div>
                   <ul className="space-y-3">
                     {cartEntries.map((e) => (
@@ -1009,17 +995,30 @@ export function QrMenuExperience({
                   <button
                     type="button"
                     onClick={() => setCart({})}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-theme px-4 py-3 text-xs font-semibold text-theme-muted hover:border-red-500/60 hover:text-red-500"
+                    aria-label="Listeyi temizle"
+                    title="Temizle"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-theme text-theme-muted transition hover:border-red-500/60 hover:text-red-500"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
-                    <span>Temizle</span>
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setWaiterMode((v) => !v)}
+                    className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold uppercase tracking-wider transition ${
+                      waiterMode
+                        ? "bg-[#51af0e] text-[#0e0c0a] hover:bg-[#5fc23a]"
+                        : "border border-[#51af0e]/50 bg-theme-card text-theme-ink hover:border-[#51af0e]"
+                    }`}
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    <span>{waiterMode ? "Normal Mod" : "Garsona Göster"}</span>
                   </button>
                   <a
                     href={activeBranchData.phoneHref}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#e85d04] py-3 text-xs font-bold uppercase tracking-wider text-[#0e0c0a] hover:bg-[#ff7b1c]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#e85d04] py-3.5 text-xs font-bold uppercase tracking-wider text-[#0e0c0a] transition hover:bg-[#ff7b1c]"
                   >
                     <Phone className="h-3.5 w-3.5" />
-                    <span>Şubeyi Ara ({activeBranchData.shortName})</span>
+                    <span>Şubeyi Ara</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>

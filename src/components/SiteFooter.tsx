@@ -10,7 +10,7 @@ export function SiteFooter() {
   const branches = [menuData.branches.duacinari, menuData.branches.ozluce];
 
   return (
-    <footer className="relative border-t border-theme bg-theme-footer text-theme-muted">
+    <footer className="relative hairline-t bg-theme-footer text-theme-muted">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
@@ -133,7 +133,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-theme pt-6 text-xs text-theme-dim sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 hairline-t pt-6 text-xs text-theme-dim sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
             <Flame className="h-3.5 w-3.5 text-[#e85d04]" />
             <span>© {new Date().getFullYear()} Çınar Kokoreç Bursa • 1991’den Beri Aynı Lezzet</span>

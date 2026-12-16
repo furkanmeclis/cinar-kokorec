@@ -103,6 +103,45 @@ body {
   border-color: var(--border-hairline);
 }
 
+/* Frosted translucent surfaces.
+   NOTE: Tailwind opacity modifiers (e.g. bg-theme-canvas/90) do NOT work on
+   these custom utility classes and silently render no background, which lets
+   content bleed through fixed/sticky bars. Use these instead. */
+.bg-glass-canvas {
+  background-color: color-mix(in srgb, var(--bg-obsidian) 85%, transparent);
+}
+.bg-glass-section {
+  background-color: color-mix(in srgb, var(--bg-section) 90%, transparent);
+}
+.bg-glass-card {
+  background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);
+}
+
+/* Hairline dividers — a crisp 1px line that fades at the edges for a refined,
+   editorial feel in both themes. */
+.hairline-b {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+      to right,
+      transparent,
+      var(--border-hairline) 12%,
+      var(--border-hairline) 88%,
+      transparent
+    )
+    1;
+}
+.hairline-t {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(
+      to right,
+      transparent,
+      var(--border-hairline) 12%,
+      var(--border-hairline) 88%,
+      transparent
+    )
+    1;
+}
+
 .font-display {
   font-family: var(--font-display), system-ui, sans-serif;
 }
@@ -160,4 +199,22 @@ body {
 
 .animate-ember {
   animation: emberPulse 2.8s ease-in-out infinite;
+}
+
+/* Subtle page entrance — a short fade and rise, re-triggered on each route
+   change. Disabled for users who prefer reduced motion. */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
