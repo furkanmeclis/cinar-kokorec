@@ -42,7 +42,7 @@ export function PromoHome() {
   return (
     <div className="relative overflow-hidden">
       {/* 1. CINEMATIC CHARCOAL HERO (Always cinematic dark over video) */}
-      <section className="relative min-h-[92vh] flex items-end pt-28 pb-16 sm:pb-24 bg-[#0e0c0a] text-[#f4efe6]">
+      <section className="relative flex min-h-[min(92vh,760px)] items-center pt-24 pb-14 sm:pt-28 sm:pb-16 bg-[#0e0c0a] text-[#f4efe6]">
         {/* Background Video + Dark Editorial Vignette */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-[#0e0c0a]">
           <video
@@ -50,7 +50,7 @@ export function PromoHome() {
             muted
             loop
             playsInline
-            poster={siteData.slides[0].image}
+            poster="/assets/promo/background/hero-poster.jpg"
             className="h-full w-full object-cover opacity-50 scale-[1.02]"
           >
             <source src={siteData.brand.backgroundVideo} type="video/mp4" />
@@ -61,7 +61,7 @@ export function PromoHome() {
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             {/* Left Editorial Headline */}
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-accent/45 bg-[#171310]/85 px-4 py-1.5 backdrop-blur-md">
