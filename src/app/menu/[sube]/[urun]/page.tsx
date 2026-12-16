@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { sube, urun } = await params;
   const b = branchMenu(sube);
   const item = findItem(sube, urun);
-  const title = itemTitle(sube, item);
+  const title = itemTitle(b, item);
   const description = `${item.fullName} ${item.priceFormatted}. ${item.description} Çınar Kokoreç ${b.shortName}, ${b.subtitle}.`;
   return {
     title: { absolute: title },

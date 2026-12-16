@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/lib/navigation";
 import {
   Menu,
   X,
@@ -13,7 +12,7 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import siteData from "@/data/site.json";
+import { site } from "@/lib/content";
 import { useTheme } from "@/components/ThemeProvider";
 
 const NAV_LINKS = [
@@ -62,7 +61,7 @@ export function SiteHeader() {
           {/* Brand */}
           <Link href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
             <img
-              src={siteData.brand.logo}
+              src={site.brand.logo}
               alt=""
               className="h-10 w-auto shrink-0 sm:h-12"
             />
@@ -121,7 +120,7 @@ export function SiteHeader() {
               );
             })}
             <a
-              href={siteData.brand.wholesaleUrl}
+              href={site.brand.wholesaleUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors hover:text-accent ${
@@ -237,7 +236,7 @@ export function SiteHeader() {
               );
             })}
             <a
-              href={siteData.brand.wholesaleUrl}
+              href={site.brand.wholesaleUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-between rounded-2xl border border-theme bg-theme-card px-5 py-4 text-lg font-semibold text-theme-soft"

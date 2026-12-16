@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Link } from "@/lib/navigation";
 import { Camera, QrCode } from "lucide-react";
-import siteData from "@/data/site.json";
+import { site } from "@/lib/content";
 import { GalleryGrid } from "@/components/GalleryGrid";
 
 export default function GaleriPage() {
@@ -36,7 +36,7 @@ export default function GaleriPage() {
           </Link>
         </div>
 
-        <GalleryGrid items={siteData.gallery} />
+        <GalleryGrid items={site.gallery} />
       </div>
     </div>
   );

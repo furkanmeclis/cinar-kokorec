@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import { Link } from "@/lib/navigation";
 import {
   Flame,
   QrCode,
@@ -15,8 +15,7 @@ import {
   Sparkles,
   ChevronRight,
 } from "lucide-react";
-import siteData from "@/data/site.json";
-import menuData from "@/data/menu.json";
+import { site, useMenu } from "@/lib/content";
 import { itemPath } from "@/lib/menu";
 import { GalleryGrid } from "@/components/GalleryGrid";
 
@@ -25,20 +24,20 @@ export function PromoHome() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % siteData.slides.length);
+      setActiveSlide((prev) => (prev + 1) % site.slides.length);
     }, 5500);
     return () => clearInterval(timer);
   }, []);
 
-  const duacinari = menuData.branches.duacinari;
-  const ozluce = menuData.branches.ozluce;
+  const branches = Object.values(useMenu().branches);
+  const mainBranch = branches[0];
 
   const signatureHighlights = [
-    duacinari.items.find((i) => i.title === "Yarım Ekmek"),
-    duacinari.items.find((i) => i.title === "İzmir Yarım Ekmek"),
-    duacinari.items.find((i) => i.title === "Midye Porsiyon (10 Adet)"),
-    duacinari.items.find((i) => i.title === "Adana Dürüm"),
-  ].filter(Boolean);
+    "yarim-ekmek-kokorec",
+    "izmir-yarim-ekmek-kokorec",
+    "midye-porsiyon-10-adet",
+    "adana-durum",
+  ].map((slug) => mainBranch.items.find((i) => i.slug === slug));
 
   return (
     <div className="relative overflow-hidden">
@@ -54,7 +53,7 @@ export function PromoHome() {
             poster="/assets/promo/background/hero-poster.jpg"
             className="h-full w-full object-cover opacity-50 scale-[1.02]"
           >
-            <source src={siteData.brand.backgroundVideo} type="video/mp4" />
+            <source src={site.brand.backgroundVideo} type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-t from-[#0e0c0a] via-[#0e0c0a]/65 to-[#0e0c0a]/50" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0e0c0a]/95 via-[#0e0c0a]/55 to-transparent" />
@@ -124,7 +123,7 @@ export function PromoHome() {
             <div className="lg:col-span-5">
               <div className="relative overflow-hidden rounded-3xl border border-[rgba(244,239,230,0.14)] bg-[#171310]/90 p-3 backdrop-blur-md">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#0e0c0a]">
-                  {siteData.slides.map((slide, idx) => (
+                  {site.slides.map((slide, idx) => (
                     <img
                       key={slide.id}
                       src={slide.image}
@@ -139,20 +138,20 @@ export function PromoHome() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0e0c0a] via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
                     <span className="font-mono-tabular inline-block rounded-md bg-accent px-2.5 py-0.5 text-[0.625rem] font-bold uppercase tracking-widest text-on-accent">
-                      {siteData.slides[activeSlide].kicker}
+                      {site.slides[activeSlide].kicker}
                     </span>
                     <h2 className="font-display mt-2 text-2xl font-bold uppercase leading-tight text-[#f4efe6]">
-                      {siteData.slides[activeSlide].title}
+                      {site.slides[activeSlide].title}
                     </h2>
                     <p className="mt-1 text-xs text-[#b6ab9c] line-clamp-2">
-                      {siteData.slides[activeSlide].subtitle}
+                      {site.slides[activeSlide].subtitle}
                     </p>
                   </div>
                 </div>
 
                 {/* Slide Tabs */}
                 <div className="mt-3 grid grid-cols-3 gap-2">
-                  {siteData.slides.map((slide, idx) => (
+                  {site.slides.map((slide, idx) => (
                     <button
                       key={slide.id}
                       type="button"
@@ -200,7 +199,7 @@ export function PromoHome() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {[duacinari, ozluce].map((branch) => (
+            {branches.map((branch) => (
               <div
                 key={branch.id}
                 className="group relative overflow-hidden rounded-3xl border border-theme bg-theme-card transition-all duration-300 hover:border-accent/60"
@@ -311,7 +310,7 @@ export function PromoHome() {
               return (
                 <Link
                   key={item.id}
-                  href={itemPath("duacinari", item.slug)}
+                  href={itemPath(mainBranch.id, item.slug)}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-theme bg-theme-card transition-all hover:-translate-y-1 hover:border-accent/60"
                 >
                   <div className="relative aspect-square overflow-hidden bg-[#0e0c0a]">
@@ -356,7 +355,7 @@ export function PromoHome() {
             <div className="lg:col-span-5">
               <div className="relative overflow-hidden rounded-3xl border border-theme bg-theme-card p-2.5">
                 <img
-                  src={siteData.about.image}
+                  src={site.about.image}
                   alt="Çınar Kokoreç Tezgah"
                   className="aspect-[4/5] w-full rounded-2xl object-cover"
                 />
@@ -381,7 +380,7 @@ export function PromoHome() {
                   1991’den Beri Ödün Vermeyen Ustalık
                 </h2>
                 <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-muted">
-                  {siteData.about.paragraphs.map((p, i) => (
+                  {site.about.paragraphs.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
                 </div>
@@ -389,7 +388,7 @@ export function PromoHome() {
 
               {/* Testimonials */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {siteData.testimonials.map((t) => (
+                {site.testimonials.map((t) => (
                   <div
                     key={t.name}
                     className="flex flex-col justify-between rounded-2xl border border-theme bg-theme-card p-5"
@@ -425,7 +424,7 @@ export function PromoHome() {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <a
-                  href={siteData.about.googleReviewsUrl}
+                  href={site.about.googleReviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-theme-soft hover:text-theme-ink"
@@ -457,7 +456,7 @@ export function PromoHome() {
                   ürünlere kadar işletmeniz için hijyenik üretim ve düzenli sevkiyat.
                 </p>
                 <a
-                  href={siteData.brand.wholesaleUrl}
+                  href={site.brand.wholesaleUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-on-accent transition hover:bg-accent-hot"
@@ -468,7 +467,7 @@ export function PromoHome() {
               </div>
 
               <div className="lg:col-span-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {siteData.wholesaleCatalog[0].items.map((w) => (
+                {site.wholesaleCatalog[0].items.map((w) => (
                   <div
                     key={w.name}
                     className="rounded-2xl border border-theme bg-theme-canvas p-4"
@@ -507,7 +506,7 @@ export function PromoHome() {
             </Link>
           </div>
 
-          <GalleryGrid items={siteData.gallery} compact />
+          <GalleryGrid items={site.gallery} compact />
         </div>
       </section>
     </div>

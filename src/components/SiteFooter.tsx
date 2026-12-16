@@ -1,13 +1,12 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Link } from "@/lib/navigation";
 import { MapPin, Phone, Mail, ArrowUpRight, QrCode, Flame } from "lucide-react";
-import siteData from "@/data/site.json";
-import menuData from "@/data/menu.json";
+import { site, useMenu } from "@/lib/content";
 
 export function SiteFooter() {
-  const branches = [menuData.branches.duacinari, menuData.branches.ozluce];
+  const branches = Object.values(useMenu().branches);
 
   return (
     <footer className="relative hairline-t bg-theme-footer text-theme-muted">
@@ -17,7 +16,7 @@ export function SiteFooter() {
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3">
               <img
-                src={siteData.brand.logo}
+                src={site.brand.logo}
                 alt="Çınar Kokoreç"
                 className="h-28 w-auto"
               />
@@ -35,7 +34,7 @@ export function SiteFooter() {
                 <span>QR Menüye Git</span>
               </Link>
               <a
-                href={siteData.brand.wholesaleUrl}
+                href={site.brand.wholesaleUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full border border-theme px-4 py-2 text-xs font-semibold uppercase tracking-wider text-theme-ink transition hover:border-accent hover:text-accent"

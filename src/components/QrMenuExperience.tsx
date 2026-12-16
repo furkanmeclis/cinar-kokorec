@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { Link, goBack, pushPath, usePathname, useRedirect } from "@/lib/navigation";
 import {
   Search,
   MapPin,
@@ -19,12 +18,10 @@ import {
   Trash2,
   SlidersHorizontal,
 } from "lucide-react";
-import menuRaw from "@/data/menu.json";
-import type { BranchId, CategorySlug, MenuDataset, MenuItem } from "@/types/menu";
+import { useMenu } from "@/lib/content";
+import type { BranchId, CategorySlug, MenuItem } from "@/types/menu";
 import { normalizeTurkish, formatTRY } from "@/lib/turkish";
 import { branchPath, branchTitle, itemPath, itemTitle } from "@/lib/menu";
-
-const menuData = menuRaw as MenuDataset;
 
 interface TableCartEntry {
   key: string;
@@ -75,7 +72,8 @@ export function QrMenuExperience({
 }: {
   initialBranch?: BranchId;
 }) {
-  const router = useRouter();
+  const menuData = useMenu();
+  const branchIds = Object.keys(menuData.branches);
   const pathname = usePathname();
   const selectedBranch: BranchId | null = initialBranch ?? null;
   const [activeCategory, setActiveCategory] = useState<CategorySlug | "all">("all");
@@ -89,14 +87,15 @@ export function QrMenuExperience({
   const [copiedMsg, setCopiedMsg] = useState(false);
 
   // Links printed before branches had their own address: /menu?sube=ozluce
+  const [oldLink, setOldLink] = useState<string | null>(null);
   useEffect(() => {
     if (initialBranch) return;
     const sube = new URLSearchParams(window.location.search).get("sube");
-    if (sube === "ozluce" || sube === "duacinari") router.replace(branchPath(sube));
-  }, [initialBranch, router]);
+    if (sube && menuData.branches[sube]) setOldLink(branchPath(sube));
+  }, [initialBranch, menuData]);
+  useRedirect(oldLink);
 
   const activeBranchData = selectedBranch ? menuData.branches[selectedBranch] : null;
-  const otherBranchId: BranchId = selectedBranch === "ozluce" ? "duacinari" : "ozluce";
 
   // The address decides which product is open: /menu/<branch>/<slug>/
   const openSlug = pathname.split("/").filter(Boolean)[2];
@@ -109,27 +108,27 @@ export function QrMenuExperience({
   const openItem = (item: MenuItem) => {
     if (!selectedBranch) return;
     openedInPlace.current = true;
-    window.history.pushState(null, "", itemPath(selectedBranch, item.slug));
+    pushPath(itemPath(selectedBranch, item.slug));
   };
 
   const closeItem = () => {
     if (!selectedBranch) return;
     if (openedInPlace.current) {
       openedInPlace.current = false;
-      window.history.back();
+      goBack();
     } else {
-      window.history.pushState(null, "", branchPath(selectedBranch));
+      pushPath(branchPath(selectedBranch));
     }
   };
 
   useEffect(() => {
-    if (!selectedBranch) return;
+    if (!activeBranchData) return;
     if (modalItem) setModalNote(PREP_NOTES[modalItem.category]?.[0] ?? "");
     else openedInPlace.current = false;
     document.title = modalItem
-      ? itemTitle(selectedBranch, modalItem)
-      : branchTitle(selectedBranch);
-  }, [modalItem, selectedBranch]);
+      ? itemTitle(activeBranchData, modalItem)
+      : branchTitle(activeBranchData);
+  }, [modalItem, activeBranchData]);
 
   useEffect(() => {
     if (!modalItem) return;
@@ -259,12 +258,15 @@ export function QrMenuExperience({
     }
   };
 
-  // Find cross-branch comparison item
-  const crossBranchMatch = useMemo(() => {
-    if (!modalItem || !selectedBranch) return null;
-    const other = menuData.branches[otherBranchId];
-    return other.items.find((i) => i.slug === modalItem.slug);
-  }, [modalItem, selectedBranch, otherBranchId]);
+  // The same product (same slug) in the other branches
+  const elsewhere = modalItem
+    ? Object.values(menuData.branches)
+        .filter((b) => b.id !== selectedBranch)
+        .map((branch) => ({
+          branch,
+          item: branch.items.find((i) => i.slug === modalItem.slug),
+        }))
+    : [];
 
   // 1. BRANCH SELECTOR VIEW (when /menu visited with no branch chosen)
   if (!activeBranchData) {
@@ -289,7 +291,7 @@ export function QrMenuExperience({
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {(["ozluce", "duacinari"] as BranchId[]).map((bId) => {
+            {branchIds.map((bId) => {
               const branch = menuData.branches[bId];
               return (
                 <Link
@@ -401,7 +403,7 @@ export function QrMenuExperience({
             {/* Branch Switcher + Share */}
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="inline-flex rounded-full border border-theme bg-theme-canvas p-1">
-                {(["duacinari", "ozluce"] as BranchId[]).map((bId) => {
+                {branchIds.map((bId) => {
                   const b = menuData.branches[bId];
                   const active = bId === selectedBranch;
                   return (
@@ -784,22 +786,25 @@ export function QrMenuExperience({
                 </p>
               )}
 
-              {/* Cross-branch availability info */}
-              <div className="rounded-2xl border border-theme bg-theme-canvas p-3.5 flex items-center justify-between text-xs">
-                <span className="text-theme-dim">
-                  {menuData.branches[otherBranchId].shortName} Şubesi Fiyatı:
-                </span>
-                {crossBranchMatch ? (
-                  <Link
-                    href={itemPath(otherBranchId, crossBranchMatch.slug)}
-                    className="font-mono-tabular font-semibold text-theme-accent underline-offset-4 hover:underline"
-                  >
-                    {crossBranchMatch.priceFormatted}
-                  </Link>
-                ) : (
-                  <span className="text-theme-dim">Sadece {activeBranchData.shortName}</span>
-                )}
-              </div>
+              {/* Price in the other branches */}
+              {elsewhere.map(({ branch, item }) => (
+                <div
+                  key={branch.id}
+                  className="rounded-2xl border border-theme bg-theme-canvas p-3.5 flex items-center justify-between text-xs"
+                >
+                  <span className="text-theme-dim">{branch.shortName} Şubesi Fiyatı:</span>
+                  {item ? (
+                    <Link
+                      href={itemPath(branch.id, item.slug)}
+                      className="font-mono-tabular font-semibold text-theme-accent underline-offset-4 hover:underline"
+                    >
+                      {item.priceFormatted}
+                    </Link>
+                  ) : (
+                    <span className="text-theme-dim">Bu şubede yok</span>
+                  )}
+                </div>
+              ))}
 
               {/* Prep Notes */}
               {PREP_NOTES[modalItem.category] && (

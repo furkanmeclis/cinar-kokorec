@@ -6,6 +6,12 @@
       "shortName": "Duaçınarı",
       "subtitle": "Yıldırım / Bursa",
       "address": "Şükraniye, Ankara Yolu Cd. No:258, 16270 Yıldırım/Bursa",
+      "postalAddress": {
+        "street": "Şükraniye Mah. Ankara Yolu Cd. No:258",
+        "locality": "Yıldırım",
+        "region": "Bursa",
+        "postalCode": "16270"
+      },
       "phone": "0224 363 20 42",
       "phoneHref": "tel:02243632042",
       "email": "duacinari@cinaryildizkokorec.com",
@@ -45,7 +51,6 @@
       "items": [
         {
           "id": "duacinari-21",
-          "wpId": 21,
           "title": "Porsiyon Kokoreç",
           "slug": "porsiyon-kokorec",
           "fullName": "Porsiyon Kokoreç",
@@ -59,7 +64,6 @@
         },
         {
           "id": "duacinari-22",
-          "wpId": 22,
           "title": "Büyük Yarım İzmir",
           "slug": "buyuk-yarim-izmir-kokorec",
           "fullName": "Büyük Yarım İzmir Kokoreç",
@@ -73,7 +77,6 @@
         },
         {
           "id": "duacinari-23",
-          "wpId": 23,
           "title": "İzmir Çeyrek Ekmek",
           "slug": "izmir-ceyrek-ekmek-kokorec",
           "fullName": "İzmir Çeyrek Ekmek Kokoreç",
@@ -87,7 +90,6 @@
         },
         {
           "id": "duacinari-24",
-          "wpId": 24,
           "title": "İzmir Yarım Ekmek",
           "slug": "izmir-yarim-ekmek-kokorec",
           "fullName": "İzmir Yarım Ekmek Kokoreç",
@@ -101,7 +103,6 @@
         },
         {
           "id": "duacinari-25",
-          "wpId": 25,
           "title": "Dürüm Kokoreç",
           "slug": "durum-kokorec",
           "fullName": "Dürüm Kokoreç",
@@ -115,7 +116,6 @@
         },
         {
           "id": "duacinari-26",
-          "wpId": 26,
           "title": "Büyük Yarım Ekmek",
           "slug": "buyuk-yarim-ekmek-kokorec",
           "fullName": "Büyük Yarım Ekmek Kokoreç",
@@ -129,7 +129,6 @@
         },
         {
           "id": "duacinari-27",
-          "wpId": 27,
           "title": "Çeyrek Ekmek",
           "slug": "ceyrek-ekmek-kokorec",
           "fullName": "Çeyrek Ekmek Kokoreç",
@@ -143,7 +142,6 @@
         },
         {
           "id": "duacinari-28",
-          "wpId": 28,
           "title": "Yarım Ekmek",
           "slug": "yarim-ekmek-kokorec",
           "fullName": "Yarım Ekmek Kokoreç",
@@ -157,7 +155,6 @@
         },
         {
           "id": "duacinari-29",
-          "wpId": 29,
           "title": "Tam Ekmek",
           "slug": "tam-ekmek-kokorec",
           "fullName": "Tam Ekmek Kokoreç",
@@ -171,7 +168,6 @@
         },
         {
           "id": "duacinari-57",
-          "wpId": 57,
           "title": "Midye Porsiyon (10 Adet)",
           "slug": "midye-porsiyon-10-adet",
           "fullName": "Midye Porsiyon (10 Adet)",
@@ -185,7 +181,6 @@
         },
         {
           "id": "duacinari-58",
-          "wpId": 58,
           "title": "Yarım Porsiyon",
           "slug": "yarim-porsiyon-kokorec",
           "fullName": "Yarım Porsiyon Kokoreç",
@@ -199,7 +194,6 @@
         },
         {
           "id": "duacinari-44",
-          "wpId": 44,
           "title": "Kanat Porsiyon",
           "slug": "kanat-porsiyon",
           "fullName": "Kanat Porsiyon",
@@ -213,7 +207,6 @@
         },
         {
           "id": "duacinari-45",
-          "wpId": 45,
           "title": "Çiğ Köfte Porsiyon",
           "slug": "cig-kofte-porsiyon",
           "fullName": "Çiğ Köfte Porsiyon",
@@ -227,7 +220,6 @@
         },
         {
           "id": "duacinari-46",
-          "wpId": 46,
           "title": "Çiğ Köfte Dürüm",
           "slug": "cig-kofte-durum",
           "fullName": "Çiğ Köfte Dürüm",
@@ -241,7 +233,6 @@
         },
         {
           "id": "duacinari-47",
-          "wpId": 47,
           "title": "Tavuk Porsiyon",
           "slug": "tavuk-porsiyon",
           "fullName": "Tavuk Porsiyon",
@@ -255,7 +246,6 @@
         },
         {
           "id": "duacinari-48",
-          "wpId": 48,
           "title": "Tavuk Dürüm",
           "slug": "tavuk-durum",
           "fullName": "Tavuk Dürüm",
@@ -269,7 +259,6 @@
         },
         {
           "id": "duacinari-49",
-          "wpId": 49,
           "title": "Ciğer Porsiyon",
           "slug": "ciger-porsiyon",
           "fullName": "Ciğer Porsiyon",
@@ -283,7 +272,6 @@
         },
         {
           "id": "duacinari-50",
-          "wpId": 50,
           "title": "Ciğer Dürüm",
           "slug": "ciger-durum",
           "fullName": "Ciğer Dürüm",
@@ -297,7 +285,6 @@
         },
         {
           "id": "duacinari-51",
-          "wpId": 51,
           "title": "Kuşbaşı Porsiyon",
           "slug": "kusbasi-porsiyon",
           "fullName": "Kuşbaşı Porsiyon",
@@ -311,7 +298,6 @@
         },
         {
           "id": "duacinari-52",
-          "wpId": 52,
           "title": "Kuşbaşı Dürüm",
           "slug": "kusbasi-durum",
           "fullName": "Kuşbaşı Dürüm",
@@ -325,7 +311,6 @@
         },
         {
           "id": "duacinari-53",
-          "wpId": 53,
           "title": "Urfa Porsiyon",
           "slug": "urfa-porsiyon",
           "fullName": "Urfa Porsiyon",
@@ -339,7 +324,6 @@
         },
         {
           "id": "duacinari-54",
-          "wpId": 54,
           "title": "Urfa Dürüm",
           "slug": "urfa-durum",
           "fullName": "Urfa Dürüm",
@@ -353,7 +337,6 @@
         },
         {
           "id": "duacinari-55",
-          "wpId": 55,
           "title": "Adana Porsiyon",
           "slug": "adana-porsiyon",
           "fullName": "Adana Porsiyon",
@@ -367,7 +350,6 @@
         },
         {
           "id": "duacinari-56",
-          "wpId": 56,
           "title": "Adana Dürüm",
           "slug": "adana-durum",
           "fullName": "Adana Dürüm",
@@ -381,7 +363,6 @@
         },
         {
           "id": "duacinari-82",
-          "wpId": 82,
           "title": "Yarım Ekmek Köfte",
           "slug": "yarim-ekmek-kofte",
           "fullName": "Yarım Ekmek Köfte",
@@ -395,7 +376,6 @@
         },
         {
           "id": "duacinari-84",
-          "wpId": 84,
           "title": "Yarım Ekmek Sucuk",
           "slug": "yarim-ekmek-sucuk",
           "fullName": "Yarım Ekmek Sucuk",
@@ -409,7 +389,6 @@
         },
         {
           "id": "duacinari-78",
-          "wpId": 78,
           "title": "Künefe",
           "slug": "kunefe",
           "fullName": "Künefe",
@@ -423,7 +402,6 @@
         },
         {
           "id": "duacinari-79",
-          "wpId": 79,
           "title": "Fıstıklı Kadayıf",
           "slug": "fistikli-kadayif",
           "fullName": "Fıstıklı Kadayıf",
@@ -437,7 +415,6 @@
         },
         {
           "id": "duacinari-80",
-          "wpId": 80,
           "title": "Sütlaç Güveç",
           "slug": "sutlac-guvec",
           "fullName": "Sütlaç Güveç",
@@ -451,7 +428,6 @@
         },
         {
           "id": "duacinari-74",
-          "wpId": 74,
           "title": "Meyve Suyu",
           "slug": "meyve-suyu",
           "fullName": "Meyve Suyu",
@@ -465,7 +441,6 @@
         },
         {
           "id": "duacinari-76",
-          "wpId": 76,
           "title": "Sade Soda",
           "slug": "sade-soda",
           "fullName": "Sade Soda",
@@ -479,7 +454,6 @@
         },
         {
           "id": "duacinari-77",
-          "wpId": 77,
           "title": "Su",
           "slug": "su",
           "fullName": "Su",
@@ -493,7 +467,6 @@
         },
         {
           "id": "duacinari-105",
-          "wpId": 105,
           "title": "Kutu Kola",
           "slug": "kutu-kola",
           "fullName": "Kutu Kola",
@@ -507,7 +480,6 @@
         },
         {
           "id": "duacinari-106",
-          "wpId": 106,
           "title": "Şişe Kola",
           "slug": "sise-kola",
           "fullName": "Şişe Kola",
@@ -521,7 +493,6 @@
         },
         {
           "id": "duacinari-107",
-          "wpId": 107,
           "title": "Kutu Fanta",
           "slug": "kutu-fanta",
           "fullName": "Kutu Fanta",
@@ -535,7 +506,6 @@
         },
         {
           "id": "duacinari-108",
-          "wpId": 108,
           "title": "Şişe Fanta",
           "slug": "sise-fanta",
           "fullName": "Şişe Fanta",
@@ -549,7 +519,6 @@
         },
         {
           "id": "duacinari-109",
-          "wpId": 109,
           "title": "Şişe Gazoz",
           "slug": "sise-gazoz",
           "fullName": "Şişe Gazoz",
@@ -563,7 +532,6 @@
         },
         {
           "id": "duacinari-111",
-          "wpId": 111,
           "title": "Acılı Şalgam",
           "slug": "acili-salgam",
           "fullName": "Acılı Şalgam",
@@ -577,7 +545,6 @@
         },
         {
           "id": "duacinari-112",
-          "wpId": 112,
           "title": "Acısız Şalgam",
           "slug": "acisiz-salgam",
           "fullName": "Acısız Şalgam",
@@ -591,7 +558,6 @@
         },
         {
           "id": "duacinari-125",
-          "wpId": 125,
           "title": "Ayran Büyük",
           "slug": "buyuk-ayran",
           "fullName": "Büyük Ayran",
@@ -611,6 +577,12 @@
       "shortName": "Özlüce",
       "subtitle": "Nilüfer / Bursa",
       "address": "Özlüce, Özlüce Sk. No:53, 16120 Nilüfer/Bursa",
+      "postalAddress": {
+        "street": "Özlüce Mah. Özlüce Sk. No:53",
+        "locality": "Nilüfer",
+        "region": "Bursa",
+        "postalCode": "16120"
+      },
       "phone": "0543 363 20 60",
       "phoneHref": "tel:05433632060",
       "email": "ozluce@cinaryildizkokorec.com",
@@ -650,7 +622,6 @@
       "items": [
         {
           "id": "ozluce-20",
-          "wpId": 20,
           "title": "Yarım Ekmek",
           "slug": "yarim-ekmek-kokorec",
           "fullName": "Yarım Ekmek Kokoreç",
@@ -664,7 +635,6 @@
         },
         {
           "id": "ozluce-34",
-          "wpId": 34,
           "title": "Büyük Yarım İzmir",
           "slug": "buyuk-yarim-izmir-kokorec",
           "fullName": "Büyük Yarım İzmir Kokoreç",
@@ -678,7 +648,6 @@
         },
         {
           "id": "ozluce-38",
-          "wpId": 38,
           "title": "Büyük Yarım Ekmek",
           "slug": "buyuk-yarim-ekmek-kokorec",
           "fullName": "Büyük Yarım Ekmek Kokoreç",
@@ -692,7 +661,6 @@
         },
         {
           "id": "ozluce-42",
-          "wpId": 42,
           "title": "İzmir Yarım Ekmek",
           "slug": "izmir-yarim-ekmek-kokorec",
           "fullName": "İzmir Yarım Ekmek Kokoreç",
@@ -706,7 +674,6 @@
         },
         {
           "id": "ozluce-45",
-          "wpId": 45,
           "title": "İzmir Çeyrek Ekmek",
           "slug": "izmir-ceyrek-ekmek-kokorec",
           "fullName": "İzmir Çeyrek Ekmek Kokoreç",
@@ -720,7 +687,6 @@
         },
         {
           "id": "ozluce-47",
-          "wpId": 47,
           "title": "Porsiyon",
           "slug": "porsiyon-kokorec",
           "fullName": "Porsiyon Kokoreç",
@@ -734,7 +700,6 @@
         },
         {
           "id": "ozluce-49",
-          "wpId": 49,
           "title": "Yarım Porsiyon",
           "slug": "yarim-porsiyon-kokorec",
           "fullName": "Yarım Porsiyon Kokoreç",
@@ -748,7 +713,6 @@
         },
         {
           "id": "ozluce-51",
-          "wpId": 51,
           "title": "Midye Porsiyon (10 Adet)",
           "slug": "midye-porsiyon-10-adet",
           "fullName": "Midye Porsiyon (10 Adet)",
@@ -762,7 +726,6 @@
         },
         {
           "id": "ozluce-83",
-          "wpId": 83,
           "title": "Yarım Sucuk",
           "slug": "yarim-ekmek-sucuk",
           "fullName": "Yarım Ekmek Sucuk",
@@ -776,7 +739,6 @@
         },
         {
           "id": "ozluce-96",
-          "wpId": 96,
           "title": "Yarım Köfte",
           "slug": "yarim-ekmek-kofte",
           "fullName": "Yarım Ekmek Köfte",
@@ -790,7 +752,6 @@
         },
         {
           "id": "ozluce-138",
-          "wpId": 138,
           "title": "Çeyrek Ekmek",
           "slug": "ceyrek-ekmek-kokorec",
           "fullName": "Çeyrek Ekmek Kokoreç",
@@ -804,7 +765,6 @@
         },
         {
           "id": "ozluce-84",
-          "wpId": 84,
           "title": "Köfte Porsiyon",
           "slug": "kofte-porsiyon",
           "fullName": "Köfte Porsiyon",
@@ -818,7 +778,6 @@
         },
         {
           "id": "ozluce-86",
-          "wpId": 86,
           "title": "Sucuk Porsiyon",
           "slug": "sucuk-porsiyon",
           "fullName": "Sucuk Porsiyon",
@@ -832,7 +791,6 @@
         },
         {
           "id": "ozluce-95",
-          "wpId": 95,
           "title": "Çeyrek Köfte",
           "slug": "ceyrek-ekmek-kofte",
           "fullName": "Çeyrek Ekmek Köfte",
@@ -846,7 +804,6 @@
         },
         {
           "id": "ozluce-97",
-          "wpId": 97,
           "title": "Çeyrek Sucuk",
           "slug": "ceyrek-ekmek-sucuk",
           "fullName": "Çeyrek Ekmek Sucuk",
@@ -860,7 +817,6 @@
         },
         {
           "id": "ozluce-94",
-          "wpId": 94,
           "title": "Sütlaç Güveç",
           "slug": "sutlac-guvec",
           "fullName": "Sütlaç Güveç",
@@ -874,7 +830,6 @@
         },
         {
           "id": "ozluce-106",
-          "wpId": 106,
           "title": "Şişe Kola",
           "slug": "sise-kola",
           "fullName": "Şişe Kola",
@@ -888,7 +843,6 @@
         },
         {
           "id": "ozluce-107",
-          "wpId": 107,
           "title": "Kutu Kola",
           "slug": "kutu-kola",
           "fullName": "Kutu Kola",
@@ -902,7 +856,6 @@
         },
         {
           "id": "ozluce-109",
-          "wpId": 109,
           "title": "Büyük Ayran",
           "slug": "buyuk-ayran",
           "fullName": "Büyük Ayran",
@@ -916,7 +869,6 @@
         },
         {
           "id": "ozluce-117",
-          "wpId": 117,
           "title": "Meyve Suyu",
           "slug": "meyve-suyu",
           "fullName": "Meyve Suyu",
@@ -930,7 +882,6 @@
         },
         {
           "id": "ozluce-119",
-          "wpId": 119,
           "title": "Acısız Şalgam",
           "slug": "acisiz-salgam",
           "fullName": "Acısız Şalgam",
@@ -944,7 +895,6 @@
         },
         {
           "id": "ozluce-120",
-          "wpId": 120,
           "title": "Acılı Şalgam",
           "slug": "acili-salgam",
           "fullName": "Acılı Şalgam",
@@ -958,7 +908,6 @@
         },
         {
           "id": "ozluce-123",
-          "wpId": 123,
           "title": "Şişe Fanta",
           "slug": "sise-fanta",
           "fullName": "Şişe Fanta",
@@ -972,7 +921,6 @@
         },
         {
           "id": "ozluce-124",
-          "wpId": 124,
           "title": "Kutu Fanta",
           "slug": "kutu-fanta",
           "fullName": "Kutu Fanta",
@@ -986,7 +934,6 @@
         },
         {
           "id": "ozluce-125",
-          "wpId": 125,
           "title": "Sade Soda",
           "slug": "sade-soda",
           "fullName": "Sade Soda",
@@ -1000,7 +947,6 @@
         },
         {
           "id": "ozluce-136",
-          "wpId": 136,
           "title": "Su",
           "slug": "su",
           "fullName": "Su",

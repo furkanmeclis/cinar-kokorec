@@ -1,6 +1,7 @@
-export type BranchId = "duacinari" | "ozluce";
+/** Shape of the menu API. Contract and rules: docs/menu-api.md */
+export type BranchId = string;
 
-export type CategorySlug = "kokorecler" | "kebaplar" | "tatlilar" | "icecekler";
+export type CategorySlug = string;
 
 export interface MenuCategory {
   slug: CategorySlug;
@@ -12,7 +13,6 @@ export interface MenuCategory {
 
 export interface MenuItem {
   id: string;
-  wpId: number;
   title: string;
   /** Permanent URL segment. Never change it once published; equal across branches for the same product. */
   slug: string;
@@ -33,6 +33,12 @@ export interface BranchData {
   shortName: string;
   subtitle: string;
   address: string;
+  postalAddress: {
+    street: string;
+    locality: string;
+    region: string;
+    postalCode: string;
+  };
   phone: string;
   phoneHref: string;
   email: string;

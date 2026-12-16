@@ -23,7 +23,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { sube } = await params;
   const b = branchMenu(sube);
-  const title = branchTitle(sube);
+  const title = branchTitle(b);
   const description = `Çınar Kokoreç ${b.shortName} (${b.subtitle}) şubesinin fiyatlı menüsü: ${b.items.length} ürün. ${b.items
     .slice(0, 3)
     .map((i) => `${i.fullName} ${i.priceFormatted}`)

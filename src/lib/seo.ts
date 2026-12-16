@@ -1,9 +1,6 @@
-import menuRaw from "@/data/menu.json";
-import siteRaw from "@/data/site.json";
-import type { BranchData, BranchId, MenuDataset, MenuItem } from "@/types/menu";
+import { menu, site } from "@/lib/content";
+import type { BranchData, BranchId, MenuItem } from "@/types/menu";
 import { branchPath, itemPath } from "@/lib/menu";
-
-const menu = menuRaw as MenuDataset;
 
 /**
  * Canonical production origin. The site currently lives on Vercel; switch this
@@ -13,8 +10,8 @@ const menu = menuRaw as MenuDataset;
 export const SITE_URL = "https://cinar-kokorec-tau.vercel.app";
 export const SITE_NAME = "Çınar Kokoreç";
 export const SITE_LEGAL_NAME = "Çınar Kokoreç";
-export const SITE_TAGLINE = siteRaw.brand.tagline;
-export const FOUNDED = String(siteRaw.brand.founded);
+export const SITE_TAGLINE = site.brand.tagline;
+export const FOUNDED = String(site.brand.founded);
 
 export const SITE_DESCRIPTION =
   "1991'den beri Bursa'da odun ateşinde kuzu kokoreç, saf İzmir usulü kokoreç, zırh kıyması kebap ve midye dolma. Duaçınarı (Yıldırım) ve Özlüce (Nilüfer) şubelerimizin güncel fiyatlı canlı QR menüsü.";
@@ -44,7 +41,7 @@ export function abs(path = "/"): string {
   return url.toString();
 }
 
-export const BRANCH_IDS: BranchId[] = ["duacinari", "ozluce"];
+export const BRANCH_IDS: BranchId[] = Object.keys(menu.branches);
 
 export function branchMenu(branch: BranchId): BranchData {
   return menu.branches[branch];
@@ -58,30 +55,8 @@ export function findItem(branch: BranchId, slug: string): MenuItem {
 
 export const OG_IMAGE_PATH = "/opengraph-image.png";
 
-type PostalParts = {
-  street: string;
-  locality: string;
-  region: string;
-  postalCode: string;
-};
-
-const BRANCH_ADDRESS: Record<BranchId, PostalParts> = {
-  duacinari: {
-    street: "Şükraniye Mah. Ankara Yolu Cd. No:258",
-    locality: "Yıldırım",
-    region: "Bursa",
-    postalCode: "16270",
-  },
-  ozluce: {
-    street: "Özlüce Mah. Özlüce Sk. No:53",
-    locality: "Nilüfer",
-    region: "Bursa",
-    postalCode: "16120",
-  },
-};
-
 function postalAddress(branchId: BranchId) {
-  const a = BRANCH_ADDRESS[branchId];
+  const a = menu.branches[branchId].postalAddress;
   return {
     "@type": "PostalAddress",
     streetAddress: a.street,
@@ -106,7 +81,7 @@ export function organizationSchema() {
     slogan: SITE_TAGLINE,
     foundingDate: FOUNDED,
     areaServed: { "@type": "City", name: "Bursa" },
-    sameAs: [siteRaw.brand.wholesaleUrl, siteRaw.about.googleReviewsUrl],
+    sameAs: [site.brand.wholesaleUrl, site.about.googleReviewsUrl],
   };
 }
 

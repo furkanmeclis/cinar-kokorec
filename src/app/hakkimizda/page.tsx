@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Link } from "@/lib/navigation";
 import { Star, ShieldCheck, Flame, QrCode, ArrowUpRight, Award } from "lucide-react";
-import siteData from "@/data/site.json";
+import { site } from "@/lib/content";
 
 export default function HakkimizdaPage() {
   return (
@@ -20,10 +20,10 @@ export default function HakkimizdaPage() {
             </span>
           </div>
           <h1 className="font-display text-5xl font-extrabold uppercase tracking-tight text-theme-ink sm:text-6xl">
-            {siteData.about.title}
+            {site.about.title}
           </h1>
           <p className="text-base text-theme-muted sm:text-lg">
-            {siteData.about.subtitle}
+            {site.about.subtitle}
           </p>
         </div>
 
@@ -34,7 +34,7 @@ export default function HakkimizdaPage() {
               Misyon <span className="text-accent">& Vizyon</span>
             </h2>
             <div className="space-y-4 text-base leading-relaxed text-theme-muted">
-              {siteData.about.paragraphs.map((p, idx) => (
+              {site.about.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
             </div>
@@ -74,7 +74,7 @@ export default function HakkimizdaPage() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-3xl border border-theme bg-theme-card p-3">
               <img
-                src={siteData.about.image}
+                src={site.about.image}
                 alt="Çınar Kokoreç Tezgah"
                 className="aspect-[4/3] w-full rounded-2xl object-cover"
               />
@@ -94,7 +94,7 @@ export default function HakkimizdaPage() {
               </h2>
             </div>
             <a
-              href={siteData.about.googleReviewsUrl}
+              href={site.about.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-theme bg-theme-card px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-theme-ink hover:border-accent"
@@ -105,7 +105,7 @@ export default function HakkimizdaPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {siteData.testimonials.map((t) => (
+            {site.testimonials.map((t) => (
               <div
                 key={t.name}
                 className="flex flex-col justify-between rounded-3xl border border-theme bg-theme-card p-7"

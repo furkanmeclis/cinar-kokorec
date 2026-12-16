@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/lib/navigation";
 import { MapPin, Phone, Mail, Send, CheckCircle2, ArrowUpRight, QrCode } from "lucide-react";
-import menuData from "@/data/menu.json";
+import { useMenu } from "@/lib/content";
 
 export default function IletisimPage() {
   const [name, setName] = useState("");
@@ -13,7 +13,7 @@ export default function IletisimPage() {
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
 
-  const branches = [menuData.branches.duacinari, menuData.branches.ozluce];
+  const branches = Object.values(useMenu().branches);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
