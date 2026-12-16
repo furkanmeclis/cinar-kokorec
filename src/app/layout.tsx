@@ -78,7 +78,7 @@ export default function RootLayout({
       <head>
         <JsonLd schema={[organizationSchema(), websiteSchema()]} />
       </head>
-      <body className="min-h-screen bg-theme-canvas text-theme-ink antialiased selection:bg-[#e85d04] selection:text-white">
+      <body className="min-h-screen bg-theme-canvas text-theme-ink antialiased selection:bg-accent selection:text-on-accent">
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         <ThemeProvider>
           <SiteHeader />

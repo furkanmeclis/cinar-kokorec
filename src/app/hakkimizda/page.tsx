@@ -13,8 +13,8 @@ export default function HakkimizdaPage() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Header */}
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#e85d04]/40 bg-theme-card px-4 py-1.5">
-            <Flame className="h-3.5 w-3.5 text-[#e85d04]" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-theme-card px-4 py-1.5">
+            <Flame className="h-3.5 w-3.5 text-accent" />
             <span className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-theme-ink">
               1991’den Bugüne • Çınar Kokoreç
             </span>
@@ -31,7 +31,7 @@ export default function HakkimizdaPage() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-6">
             <h2 className="font-display text-4xl font-bold uppercase text-theme-ink">
-              Misyon <span className="text-[#e85d04]">& Vizyon</span>
+              Misyon <span className="text-accent">& Vizyon</span>
             </h2>
             <div className="space-y-4 text-base leading-relaxed text-theme-muted">
               {siteData.about.paragraphs.map((p, idx) => (
@@ -41,7 +41,7 @@ export default function HakkimizdaPage() {
 
             <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-theme bg-theme-card p-5">
-                <ShieldCheck className="h-6 w-6 text-theme-cinar" />
+                <ShieldCheck className="h-6 w-6 text-theme-accent" />
                 <h3 className="font-display mt-3 text-xl font-bold uppercase text-theme-ink">
                   Tam Hijyen Standartı
                 </h3>
@@ -50,7 +50,7 @@ export default function HakkimizdaPage() {
                 </p>
               </div>
               <div className="rounded-2xl border border-theme bg-theme-card p-5">
-                <Award className="h-6 w-6 text-theme-cumin" />
+                <Award className="h-6 w-6 text-theme-soft" />
                 <h3 className="font-display mt-3 text-xl font-bold uppercase text-theme-ink">
                   35 Yıllık Tecrübe
                 </h3>
@@ -63,7 +63,7 @@ export default function HakkimizdaPage() {
             <div className="pt-2">
               <Link
                 href="/menu"
-                className="inline-flex items-center gap-2 rounded-full bg-[#e85d04] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#0e0c0a] hover:bg-[#ff7b1c]"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-on-accent hover:bg-accent-hot"
               >
                 <QrCode className="h-4 w-4" />
                 <span>Canlı Menüyü İncele</span>
@@ -86,7 +86,7 @@ export default function HakkimizdaPage() {
         <div className="space-y-8 border-t border-theme pt-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-theme-cumin">
+              <span className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-theme-soft">
                 Misafir Deneyimleri
               </span>
               <h2 className="font-display mt-1 text-4xl font-bold uppercase text-theme-ink">
@@ -97,10 +97,10 @@ export default function HakkimizdaPage() {
               href={siteData.about.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-theme bg-theme-card px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-theme-ink hover:border-[#e85d04]"
+              className="inline-flex items-center gap-2 rounded-full border border-theme bg-theme-card px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-theme-ink hover:border-accent"
             >
               <span>Tüm Google Yorumları</span>
-              <ArrowUpRight className="h-4 w-4 text-[#e85d04]" />
+              <ArrowUpRight className="h-4 w-4 text-accent" />
             </a>
           </div>
 
@@ -111,7 +111,7 @@ export default function HakkimizdaPage() {
                 className="flex flex-col justify-between rounded-3xl border border-theme bg-theme-card p-7"
               >
                 <div>
-                  <div className="flex items-center gap-1 text-theme-cumin">
+                  <div className="flex items-center gap-1 text-theme-soft">
                     {Array.from({ length: t.rating }).map((_, idx) => (
                       <Star key={idx} className="h-4 w-4 fill-current" />
                     ))}
@@ -124,7 +124,7 @@ export default function HakkimizdaPage() {
                   <img
                     src={t.avatar}
                     alt={t.name}
-                    className="h-11 w-11 rounded-full object-cover border border-[#e85d04]/50"
+                    className="h-11 w-11 rounded-full object-cover border border-accent/50"
                   />
                   <div>
                     <div className="text-sm font-bold text-theme-ink">{t.name}</div>

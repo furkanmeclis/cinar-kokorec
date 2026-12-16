@@ -27,7 +27,7 @@ export default function IletisimPage() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Title */}
         <div className="max-w-3xl space-y-3">
-          <span className="font-mono-tabular text-xs uppercase tracking-[0.22em] text-theme-ember">
+          <span className="font-mono-tabular text-xs uppercase tracking-[0.22em] text-theme-accent">
             Şubeler & İletişim
           </span>
           <h1 className="font-display text-5xl font-extrabold uppercase tracking-tight text-theme-ink sm:text-6xl">
@@ -49,7 +49,7 @@ export default function IletisimPage() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="font-mono-tabular text-[11px] uppercase tracking-widest text-theme-cinar">
+                    <span className="font-mono-tabular text-[11px] uppercase tracking-widest text-theme-accent">
                       {b.badge}
                     </span>
                     <h2 className="font-display mt-1 text-3xl font-bold uppercase text-theme-ink">
@@ -58,7 +58,7 @@ export default function IletisimPage() {
                   </div>
                   <Link
                     href={`/menu/${b.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#e85d04]/15 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-theme-ember hover:bg-[#e85d04] hover:text-[#0e0c0a]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-theme-accent hover:bg-accent hover:text-on-accent"
                   >
                     <QrCode className="h-3.5 w-3.5" />
                     <span>Menü</span>
@@ -70,14 +70,14 @@ export default function IletisimPage() {
                     href={b.phoneHref}
                     className="flex items-center gap-3 hover:text-theme-ink transition-colors"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-theme-cinar" />
+                    <Phone className="h-4 w-4 shrink-0 text-theme-accent" />
                     <span className="font-mono-tabular font-semibold text-theme-ink">{b.phone}</span>
                   </a>
                   <a
                     href={`mailto:${b.email}`}
                     className="flex items-center gap-3 hover:text-theme-ink transition-colors"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-theme-cumin" />
+                    <Mail className="h-4 w-4 shrink-0 text-theme-soft" />
                     <span>{b.email}</span>
                   </a>
                   <a
@@ -86,7 +86,7 @@ export default function IletisimPage() {
                     rel="noopener noreferrer"
                     className="flex items-start gap-3 hover:text-theme-ink transition-colors"
                   >
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e85d04]" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                     <span>{b.address}</span>
                     <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-theme-dim" />
                   </a>
@@ -106,8 +106,8 @@ export default function IletisimPage() {
               </p>
 
               {sent ? (
-                <div className="mt-8 rounded-2xl border border-[#51af0e]/40 bg-[#51af0e]/10 p-6 space-y-4">
-                  <div className="flex items-center gap-3 text-theme-cinar">
+                <div className="mt-8 rounded-2xl border border-accent/40 bg-accent/10 p-6 space-y-4">
+                  <div className="flex items-center gap-3 text-theme-accent">
                     <CheckCircle2 className="h-6 w-6" />
                     <h3 className="font-display text-2xl font-bold uppercase">
                       Mesajınız Hazırlandı
@@ -115,7 +115,7 @@ export default function IletisimPage() {
                   </div>
                   <p className="text-sm text-theme-ink">
                     Teşekkürler <span className="font-semibold">{name} {surname}</span>! Mesajınız{" "}
-                    <span className="text-theme-cumin font-semibold">{branch}</span> için kaydedildi. Dilerseniz
+                    <span className="text-theme-soft font-semibold">{branch}</span> için kaydedildi. Dilerseniz
                     doğrudan e-posta uygulamanızla da gönderebilirsiniz:
                   </p>
                   <div className="flex flex-wrap gap-3">
@@ -129,7 +129,7 @@ export default function IletisimPage() {
                       )}&body=${encodeURIComponent(
                         `Gönderen: ${name} ${surname} (${email})\nŞube: ${branch}\n\n${message}`
                       )}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#e85d04] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0e0c0a]"
+                      className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-on-accent"
                     >
                       <Mail className="h-3.5 w-3.5" />
                       <span>E-Posta ile Gönder</span>
@@ -162,7 +162,7 @@ export default function IletisimPage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Adınız"
-                        className="w-full rounded-xl border border-theme bg-theme-canvas px-4 py-3 text-sm text-theme-ink placeholder:text-theme-dim focus:border-[#e85d04] focus:outline-none"
+                        className="w-full rounded-xl border border-theme bg-theme-canvas px-4 py-3 text-sm text-theme-ink placeholder:text-theme-dim focus:border-accent focus:outline-none"
                       />
                     </div>
                     <div>
@@ -175,7 +175,7 @@ export default function IletisimPage() {
                         value={surname}
                         onChange={(e) => setSurname(e.target.value)}
                         placeholder="Soyadınız"
-                        className="w-full rounded-xl border border-theme bg-theme-canvas px-4 py-3 text-sm text-theme-ink placeholder:text-theme-dim focus:border-[#e85d04] focus:outline-none"
+                        className="w-full rounded-xl border border-theme bg-theme-canvas px-4 py-3 text-sm text-theme-ink placeholder:text-theme-dim focus:border-accent focus:outline-none"
                       />
                     </div>
                   </div>
@@ -191,7 +191,7 @@ export default function IletisimPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="ornek@mail.com"
-                        className="w-full rounded-xl border border-theme bg-theme-canvas px-4 py-3 text-sm text-theme-ink placeholder:text-theme-dim focus:border-[#e85d04] focus:outline-none"
+                        className="w-full rounded-xl border border-theme bg-theme-canvas px-4 py-3 text-sm text-theme-ink placeholder:text-theme-dim focus:border-accent focus:outline-none"
                       />
                     </div>
                     <div>
@@ -201,7 +201,7 @@ export default function IletisimPage() {
                       <select
                         value={branch}
                         onChange={(e) => setBranch(e.target.value)}
-                        className="w-full rounded-xl border border-theme bg-theme-canvas px-4 py-3 text-sm text-theme-ink focus:border-[#e85d04] focus:outline-none"
+                        className="w-full rounded-xl border border-theme bg-theme-canvas px-4 py-3 text-sm text-theme-ink focus:border-accent focus:outline-none"
                       >
                         <option value="Duaçınarı Şubesi">Duaçınarı Şubesi</option>
                         <option value="Özlüce Şubesi">Özlüce Şubesi</option>
@@ -219,13 +219,13 @@ export default function IletisimPage() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Mesajınızı buraya yazın..."
-                      className="w-full rounded-xl border border-theme bg-theme-canvas px-4 py-3 text-sm text-theme-ink placeholder:text-theme-dim focus:border-[#e85d04] focus:outline-none"
+                      className="w-full rounded-xl border border-theme bg-theme-canvas px-4 py-3 text-sm text-theme-ink placeholder:text-theme-dim focus:border-accent focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#e85d04] py-4 text-xs font-bold uppercase tracking-wider text-[#0e0c0a] transition hover:bg-[#ff7b1c]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent py-4 text-xs font-bold uppercase tracking-wider text-on-accent transition hover:bg-accent-hot"
                   >
                     <Send className="h-4 w-4" />
                     <span>Mesajı Gönder</span>

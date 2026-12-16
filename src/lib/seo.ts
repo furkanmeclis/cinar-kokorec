@@ -91,7 +91,7 @@ export function organizationSchema() {
     name: SITE_NAME,
     legalName: SITE_LEGAL_NAME,
     url: SITE_URL,
-    logo: abs("/assets/promo/header/cinar_kokorec_logo.png"),
+    logo: abs("/assets/brand/cinar-kokorec-logo.png"),
     image: abs(OG_IMAGE_PATH),
     slogan: SITE_TAGLINE,
     foundingDate: FOUNDED,

@@ -61,19 +61,11 @@ export function SiteHeader() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
           {/* Brand */}
           <Link href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3">
-            <div
-              className={`relative flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border p-1.5 transition-transform duration-300 group-hover:scale-105 ${
-                overDarkHero
-                  ? "border-white/15 bg-[#171310]"
-                  : "border-theme bg-theme-card"
-              }`}
-            >
-              <img
-                src={siteData.brand.icon}
-                alt="Çınar Kokoreç"
-                className="h-full w-full object-contain"
-              />
-            </div>
+            <img
+              src={siteData.brand.logo}
+              alt=""
+              className="h-10 w-auto shrink-0 sm:h-12"
+            />
             <div className="flex min-w-0 flex-col">
               <span
                 className={`font-display truncate text-base sm:text-xl font-bold uppercase tracking-wider leading-none ${
@@ -84,10 +76,10 @@ export function SiteHeader() {
               </span>
               <span
                 className={`font-mono-tabular mt-1 flex items-center gap-1 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] ${
-                  overDarkHero ? "text-[#d99b26]" : "text-theme-cumin"
+                  overDarkHero ? "text-leaf-soft" : "text-theme-soft"
                 }`}
               >
-                <Flame className="h-2.5 w-2.5 shrink-0 text-[#e85d04]" />
+                <Flame className="h-2.5 w-2.5 shrink-0 text-accent" />
                 <span className="truncate">Bursa • Est. 1991</span>
               </span>
             </div>
@@ -110,8 +102,10 @@ export function SiteHeader() {
                   className={`relative flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
                     link.highlight
                       ? active
-                        ? "bg-[#e85d04] text-[#0e0c0a] font-semibold shadow-sm"
-                        : "bg-[#e85d04]/15 text-[#e85d04] hover:bg-[#e85d04] hover:text-[#0e0c0a]"
+                        ? "bg-accent text-on-accent font-semibold shadow-sm"
+                        : `bg-accent/15 hover:bg-accent hover:text-on-accent ${
+                            overDarkHero ? "text-leaf" : "text-theme-accent"
+                          }`
                       : active
                       ? overDarkHero
                         ? "bg-[#f4efe6] text-[#0e0c0a] font-semibold"
@@ -130,7 +124,7 @@ export function SiteHeader() {
               href={siteData.brand.wholesaleUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors hover:text-[#e85d04] ${
+              className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors hover:text-accent ${
                 overDarkHero ? "text-[#b6ab9c]" : "text-theme-muted"
               }`}
             >
@@ -148,12 +142,12 @@ export function SiteHeader() {
               title={theme === "dark" ? "Açık Tema" : "Koyu Tema"}
               className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
                 overDarkHero
-                  ? "border-white/15 bg-[#171310]/85 text-[#f4efe6] hover:border-[#e85d04]"
-                  : "border-theme bg-theme-card text-theme-ink hover:border-[#e85d04]"
+                  ? "border-white/15 bg-[#171310]/85 text-[#f4efe6] hover:border-accent"
+                  : "border-theme bg-theme-card text-theme-ink hover:border-accent"
               }`}
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4 text-[#d99b26]" />
+                <Sun className="h-4 w-4 text-theme-soft" />
               ) : (
                 <Moon className="h-4 w-4 text-[#1a1512]" />
               )}
@@ -163,17 +157,17 @@ export function SiteHeader() {
               href="tel:02243632042"
               className={`flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
                 overDarkHero
-                  ? "border-white/15 bg-[#171310]/85 text-[#b6ab9c] hover:border-[#e85d04]/60 hover:text-[#f4efe6]"
-                  : "border-theme bg-theme-card text-theme-muted hover:border-[#e85d04]/60 hover:text-theme-ink"
+                  ? "border-white/15 bg-[#171310]/85 text-[#b6ab9c] hover:border-accent/60 hover:text-[#f4efe6]"
+                  : "border-theme bg-theme-card text-theme-muted hover:border-accent/60 hover:text-theme-ink"
               }`}
               title="Duaçınarı Şubesi"
             >
-              <Phone className="h-3.5 w-3.5 text-[#51af0e]" />
+              <Phone className="h-3.5 w-3.5 text-accent" />
               <span className="font-mono-tabular">0224 363 20 42</span>
             </a>
             <Link
               href="/menu"
-              className="flex items-center gap-2 rounded-full bg-[#e85d04] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0e0c0a] transition-all hover:bg-[#ff7b1c] active:scale-95"
+              className="flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-bold uppercase tracking-wider text-on-accent transition-all hover:bg-accent-hot active:scale-95"
             >
               <QrCode className="h-3.5 w-3.5" />
               <span>Menüyü Aç</span>
@@ -193,14 +187,14 @@ export function SiteHeader() {
               }`}
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4 text-[#d99b26]" />
+                <Sun className="h-4 w-4 text-theme-soft" />
               ) : (
                 <Moon className="h-4 w-4" />
               )}
             </button>
             <Link
               href="/menu"
-              className="flex items-center gap-1.5 rounded-full bg-[#e85d04] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#0e0c0a]"
+              className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-on-accent"
             >
               <QrCode className="h-3.5 w-3.5" />
               <span>Menü</span>
@@ -233,12 +227,12 @@ export function SiteHeader() {
                   href={link.href}
                   className={`flex items-center justify-between rounded-2xl border px-5 py-4 text-lg font-semibold transition-colors ${
                     active
-                      ? "border-[#e85d04] bg-[#e85d04]/15 text-theme-ink"
+                      ? "border-accent bg-accent/15 text-theme-ink"
                       : "border-theme bg-theme-card text-theme-muted"
                   }`}
                 >
                   <span>{link.label}</span>
-                  {link.highlight && <QrCode className="h-5 w-5 text-[#e85d04]" />}
+                  {link.highlight && <QrCode className="h-5 w-5 text-accent" />}
                 </Link>
               );
             })}
@@ -246,7 +240,7 @@ export function SiteHeader() {
               href={siteData.brand.wholesaleUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between rounded-2xl border border-theme bg-theme-card px-5 py-4 text-lg font-semibold text-theme-cumin"
+              className="flex items-center justify-between rounded-2xl border border-theme bg-theme-card px-5 py-4 text-lg font-semibold text-theme-soft"
             >
               <span>Toptan Kokoreç</span>
               <ArrowUpRight className="h-5 w-5" />
@@ -262,7 +256,7 @@ export function SiteHeader() {
                 <div className="text-xs uppercase tracking-wider text-theme-dim">Duaçınarı Şubesi</div>
                 <div className="font-mono-tabular text-sm font-semibold text-theme-ink">0224 363 20 42</div>
               </div>
-              <Phone className="h-4 w-4 text-[#51af0e]" />
+              <Phone className="h-4 w-4 text-accent" />
             </a>
             <a
               href="tel:05433632060"
@@ -272,7 +266,7 @@ export function SiteHeader() {
                 <div className="text-xs uppercase tracking-wider text-theme-dim">Özlüce Şubesi</div>
                 <div className="font-mono-tabular text-sm font-semibold text-theme-ink">0543 363 20 60</div>
               </div>
-              <Phone className="h-4 w-4 text-[#51af0e]" />
+              <Phone className="h-4 w-4 text-accent" />
             </a>
           </div>
         </div>

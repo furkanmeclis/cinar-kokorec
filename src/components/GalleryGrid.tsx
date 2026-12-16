@@ -52,7 +52,7 @@ export function GalleryGrid({
               key={item.src + idx}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`group relative overflow-hidden rounded-2xl border border-theme bg-theme-card text-left focus:outline-none focus:ring-2 focus:ring-[#e85d04] ${
+              className={`group relative overflow-hidden rounded-2xl border border-theme bg-theme-card text-left focus:outline-none focus:ring-2 focus:ring-accent ${
                 isFeature ? "sm:col-span-2 lg:col-span-1 aspect-[4/3]" : "aspect-[4/3]"
               }`}
             >
@@ -65,14 +65,14 @@ export function GalleryGrid({
               <div className="absolute inset-0 bg-gradient-to-t from-[#0e0c0a]/90 via-[#0e0c0a]/20 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
                 <div>
-                  <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-[#d99b26]">
+                  <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-leaf-soft">
                     0{idx + 1} / Çınar Tezgah
                   </span>
                   <p className="mt-0.5 text-sm font-semibold text-[#f4efe6]">
                     {item.caption}
                   </p>
                 </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/40 text-[#f4efe6] opacity-80 transition group-hover:border-[#e85d04] group-hover:bg-[#e85d04] group-hover:text-[#0e0c0a] group-hover:opacity-100">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/40 text-[#f4efe6] opacity-80 transition group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent group-hover:opacity-100">
                   <Expand className="h-3.5 w-3.5" />
                 </span>
               </div>
@@ -91,7 +91,7 @@ export function GalleryGrid({
             type="button"
             onClick={close}
             aria-label="Kapat"
-            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#171310] text-[#f4efe6] hover:border-[#e85d04] hover:text-[#e85d04]"
+            className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#171310] text-[#f4efe6] hover:border-accent hover:text-leaf"
           >
             <X className="h-5 w-5" />
           </button>
@@ -103,7 +103,7 @@ export function GalleryGrid({
               prev();
             }}
             aria-label="Önceki"
-            className="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#171310]/90 text-[#f4efe6] hover:border-[#e85d04]"
+            className="absolute left-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#171310]/90 text-[#f4efe6] hover:border-accent"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -134,7 +134,7 @@ export function GalleryGrid({
               next();
             }}
             aria-label="Sonraki"
-            className="absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#171310]/90 text-[#f4efe6] hover:border-[#e85d04]"
+            className="absolute right-4 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#171310]/90 text-[#f4efe6] hover:border-accent"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
