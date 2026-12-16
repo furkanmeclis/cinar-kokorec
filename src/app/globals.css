@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0e0c0a;
+  --bg-iron: #171310;
+  --bg-card: #1d1814;
+  --bg-elevated: #261f1a;
+  --text-parchment: #f4efe6;
+  --text-muted: #b6ab9c;
+  --text-dim: #84796c;
+  --accent-ember: #e85d04;
+  --accent-ember-hot: #ff7b1c;
+  --accent-cumin: #d99b26;
+  --accent-cinar: #51af0e;
+  --border-hairline: rgba(244, 239, 230, 0.11);
+  --border-ember: rgba(232, 93, 4, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-parchment);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-parchment);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle artisanal charcoal grain overlay */
+.charcoal-grain {
+  background-image: radial-gradient(rgba(244, 239, 230, 0.04) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.ember-glow {
+  box-shadow: 0 20px 60px -20px rgba(232, 93, 4, 0.32);
+}
+
+/* Hide scrollbars cleanly for horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0c0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #332a23;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e85d04;
+}
+
+@keyframes emberPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-ember {
+  animation: emberPulse 2.8s ease-in-out infinite;
+}

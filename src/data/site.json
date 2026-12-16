@@ -1,0 +1,90 @@
+{
+  "brand": {
+    "name": "Çınar Kokoreç",
+    "tagline": "1991'den Beri Bursa'nın Odun Ateşi Ustası",
+    "founded": 1991,
+    "logo": "/assets/promo/header/cinar_kokorec_logo.png",
+    "qrLogo": "/assets/menu/branches/cinar_logo.png",
+    "icon": "/assets/promo/header/icon.png",
+    "backgroundVideo": "/assets/promo/background/background-video.mp4",
+    "wholesaleUrl": "https://cinartoptankokorec.com/"
+  },
+  "slides": [
+    {
+      "id": 1,
+      "image": "/assets/promo/slider/slide1.png",
+      "kicker": "EST. 1991 • BURSA",
+      "title": "Odun Ateşinde Ağırlanan Kuzu Kokoreç",
+      "subtitle": "Duaçınarı ve Özlüce şubelerimizde her akşam taze sarım, çıtır ekmek ve köz aroması."
+    },
+    {
+      "id": 2,
+      "image": "/assets/promo/slider/slide2.png",
+      "kicker": "SAF İZMİR & KLASİK BURSA",
+      "title": "İster İnce Kıyım, İster İri Halka",
+      "subtitle": "Domates ve biberli klasik Bursa usulü ya da sade baharatlı saf İzmir usulü seçim sizin."
+    },
+    {
+      "id": 3,
+      "image": "/assets/promo/slider/slide3.png",
+      "kicker": "HİJYEN & USTALIK",
+      "title": "35 Yıllık Ocakbaşı Geleneği",
+      "subtitle": "Yüksek hijyen standartları, zırh kıyması kebaplar ve dumanı üstünde servis."
+    }
+  ],
+  "about": {
+    "title": "Hakkımızda",
+    "subtitle": "Çınar Kokoreç Ailesi Hakkında Söylenenler",
+    "heading": "Misyon & Vizyon",
+    "image": "/assets/promo/hakkimizda/tezgah-fotograf.jpg",
+    "paragraphs": [
+      "1991’den beri yıllardır kalite ve hizmetten ödün vermeden siz değerli müşterilerimize hizmet vermeye devam ediyoruz.",
+      "Çınar Kokoreç ailesi olarak, tüm kokoreç severlere bu lezzeti ulaştırmak için teknolojik altyapıyı en optimize şekilde kullanarak, kalite standartlarımızdan ödün vermeden ve hijyen kurallarını eksiksiz benimseyerek var gücümüzle çalışıyoruz."
+    ],
+    "googleReviewsUrl": "https://www.google.com/search?q=%C3%A7%C4%B1nar%20kokore%C3%A7&tbm=lcl"
+  },
+  "testimonials": [
+    {
+      "name": "Gökdeniz Ateş",
+      "avatar": "/assets/promo/hakkimizda/gokdeniz-ates.jpg",
+      "rating": 5,
+      "quote": "Kaliteli, nezih ve lezzetli bir ortam. Masanızdan ayrılmayan kediye eğer yediğinizden vermezseniz ne kadar iyi aktör olduğunu öğrenirsiniz."
+    },
+    {
+      "name": "Fatih Altın",
+      "avatar": "/assets/promo/hakkimizda/fatih-altin.jpg",
+      "rating": 5,
+      "quote": "Servis hızlı, ortam temiz, kalitesiyle zirveyi hakediyor. Fiyatlarsa gayet normal. Lezzet olarak daha iyisine denk gelmedim."
+    },
+    {
+      "name": "Yusuf Melih",
+      "avatar": "/assets/promo/hakkimizda/yusuf-melih.jpg",
+      "rating": 5,
+      "quote": "Ben İzmir usulü böyle güzel böyle doyurucu böyle lop lop kokoreç yememiştim. Personelin güler yüzü için bile kokoreç yemeye gidilir."
+    }
+  ],
+  "gallery": [
+    { "src": "/assets/promo/galeri/galeri-1.jpg", "caption": "Közde Pişen Kuzu Kokoreç Tezgahı" },
+    { "src": "/assets/promo/galeri/galeri-2.jpg", "caption": "Taze Baharat Harmanlı Çıtır Ekmek" },
+    { "src": "/assets/promo/galeri/galeri-3.jpg", "caption": "İzmir Usulü İri Kesim Porsiyon" },
+    { "src": "/assets/promo/galeri/galeri-4.jpg", "caption": "Duaçınarı & Özlüce Ocakbaşı Ateşi" },
+    { "src": "/assets/promo/galeri/galeri-5.jpg", "caption": "Sıcak Servis ve Taze Midye Dolma" },
+    { "src": "/assets/promo/galeri/galeri-6.jpg", "caption": "Gece Geç Saatlere Kadar Lezzet" },
+    { "src": "/assets/promo/galeri/galeri-7.jpg", "caption": "Usta İşi İnce Kıyım Sunum" },
+    { "src": "/assets/promo/galeri/galeri-8.jpg", "caption": "Bursa'nın Buluşma Noktası" },
+    { "src": "/assets/promo/galeri/galeri-9.jpg", "caption": "1991'den Bugüne Değişmeyen Tat" }
+  ],
+  "wholesaleCatalog": [
+    {
+      "category": "Çiğ & Toptan Kokoreç",
+      "items": [
+        { "name": "Atom Kokoreç", "spec": "Çiğ 500-600 gr • Pişmiş 300-350 gr" },
+        { "name": "Mini Boy Kokoreç", "spec": "Pratik işletme ve ev tipi sarım" },
+        { "name": "Orta Boy Kokoreç", "spec": "Çiğ 1750-2000 gr" },
+        { "name": "Büyük Kokoreç", "spec": "Çiğ 2650-2850 gr" },
+        { "name": "Pişmiş Büyük Tam Kokoreç", "spec": "Pişmiş 1750-1900 gr" },
+        { "name": "Kg Dilimli Kokoreç", "spec": "Vakumlu & sevkiyata hazır porsiyonluk" }
+      ]
+    }
+  ]
+}
