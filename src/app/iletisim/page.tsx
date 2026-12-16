@@ -49,7 +49,7 @@ export default function IletisimPage() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="font-mono-tabular text-[11px] uppercase tracking-widest text-theme-accent">
+                    <span className="font-mono-tabular text-[0.6875rem] uppercase tracking-widest text-theme-accent">
                       {b.badge}
                     </span>
                     <h2 className="font-display mt-1 text-3xl font-bold uppercase text-theme-ink">

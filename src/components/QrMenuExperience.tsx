@@ -316,7 +316,7 @@ export function QrMenuExperience({
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-2.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-theme-accent">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-2.5 py-0.5 font-mono-tabular text-[0.6875rem] font-semibold text-theme-accent">
                     <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                     {activeBranchData.badge}
                   </span>
@@ -404,7 +404,7 @@ export function QrMenuExperience({
                   Favori Yemekler
                 </h2>
               </div>
-              <span className="hidden sm:inline font-mono-tabular text-[11px] text-theme-dim">
+              <span className="hidden sm:inline font-mono-tabular text-[0.6875rem] text-theme-dim">
                 En çok tercih edilenler →
               </span>
             </div>
@@ -437,7 +437,7 @@ export function QrMenuExperience({
                         </span>
                       </div>
                       <div className="px-4 pt-2 pb-12">
-                        <span className="text-[10px] uppercase tracking-wider text-theme-soft">
+                        <span className="text-[0.625rem] uppercase tracking-wider text-theme-soft">
                           {item.categoryName}
                         </span>
                         <h3 className="font-display text-xl font-bold uppercase text-theme-ink truncate">
@@ -447,7 +447,7 @@ export function QrMenuExperience({
                     </button>
 
                     <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
-                      <span className="text-[11px] text-theme-dim">Masaya Ekle</span>
+                      <span className="text-[0.6875rem] text-theme-dim">Masaya Ekle</span>
                       {qty > 0 ? (
                         <div className="flex items-center gap-2 rounded-full bg-accent px-2 py-1 text-on-accent">
                           <button
@@ -485,7 +485,7 @@ export function QrMenuExperience({
       )}
 
       {/* Sticky Search & Category Filter Rail */}
-      <div className="sticky top-14 z-30 w-full hairline-b bg-glass-canvas backdrop-blur-xl">
+      <div className="sticky top-[3.75rem] z-30 sm:top-[4.25rem] w-full hairline-b bg-glass-canvas backdrop-blur-xl">
         <div className="mx-auto w-full max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8 space-y-3">
           <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             {/* Search Input */}
@@ -587,7 +587,7 @@ export function QrMenuExperience({
             <div key={category.slug} className="space-y-5">
               <div className="flex flex-col justify-between gap-2 border-b border-theme pb-4 sm:flex-row sm:items-end">
                 <div>
-                  <span className="font-mono-tabular text-[11px] uppercase tracking-[0.2em] text-theme-accent">
+                  <span className="font-mono-tabular text-[0.6875rem] uppercase tracking-[0.2em] text-theme-accent">
                     {items.length} Çeşit
                   </span>
                   <h2 className="font-display text-3xl font-bold uppercase text-theme-ink sm:text-4xl">
@@ -620,7 +620,7 @@ export function QrMenuExperience({
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         {item.isFavorite && (
-                          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-md bg-[#0e0c0a]/85 px-1.5 py-0.5 text-[10px] font-bold text-leaf-soft backdrop-blur-sm">
+                          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-md bg-[#0e0c0a]/85 px-1.5 py-0.5 text-[0.625rem] font-bold text-leaf-soft backdrop-blur-sm">
                             <Sparkles className="h-2.5 w-2.5" />
                             Favori
                           </span>
@@ -814,7 +814,7 @@ export function QrMenuExperience({
                 <div className="truncate text-sm font-semibold text-theme-ink">
                   Masa Hesabım
                 </div>
-                <div className="truncate text-[11px] text-theme-muted">
+                <div className="truncate text-[0.6875rem] text-theme-muted">
                   Garsona göster veya kişi başı böl
                 </div>
               </div>
@@ -839,7 +839,7 @@ export function QrMenuExperience({
             {/* Header */}
             <div className="flex items-center justify-between border-b border-theme px-6 py-4">
               <div>
-                <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-theme-soft">
+                <span className="font-mono-tabular text-[0.625rem] uppercase tracking-[0.2em] text-theme-soft">
                   {activeBranchData.name}
                 </span>
                 <h3 className="font-display text-2xl font-bold uppercase text-theme-ink">
@@ -914,7 +914,7 @@ export function QrMenuExperience({
                         {entry.item.title}
                       </h4>
                       {entry.note && (
-                        <p className="text-[11px] text-theme-soft">{entry.note}</p>
+                        <p className="text-[0.6875rem] text-theme-soft">{entry.note}</p>
                       )}
                       <div className="font-mono-tabular mt-1 text-xs font-bold text-theme-accent">
                         {formatTRY(entry.item.price * entry.qty)}
@@ -1003,7 +1003,7 @@ export function QrMenuExperience({
                   <button
                     type="button"
                     onClick={() => setWaiterMode((v) => !v)}
-                    className={`inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 text-[13px] font-semibold transition-colors ${
+                    className={`inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 text-[0.8125rem] font-semibold transition-colors ${
                       waiterMode
                         ? "bg-theme-ink text-theme-canvas"
                         : "border border-accent/50 bg-theme-card text-theme-ink hover:border-accent"
@@ -1014,7 +1014,7 @@ export function QrMenuExperience({
                   </button>
                   <a
                     href={activeBranchData.phoneHref}
-                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-2 text-[13px] font-semibold text-on-accent transition-colors hover:bg-accent-hot"
+                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-2 text-[0.8125rem] font-semibold text-on-accent transition-colors hover:bg-accent-hot"
                   >
                     <Phone className="h-3.5 w-3.5" />
                     <span>Şubeyi Ara</span>

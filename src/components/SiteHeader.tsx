@@ -75,7 +75,7 @@ export function SiteHeader() {
                 Çınar Kokoreç
               </span>
               <span
-                className={`font-mono-tabular mt-1 flex items-center gap-1 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] ${
+                className={`font-mono-tabular mt-1 flex items-center gap-1 text-[0.5625rem] sm:text-[0.625rem] uppercase tracking-[0.14em] sm:tracking-[0.22em] ${
                   overDarkHero ? "text-leaf-soft" : "text-theme-soft"
                 }`}
               >
@@ -194,7 +194,7 @@ export function SiteHeader() {
             </button>
             <Link
               href="/menu"
-              className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-on-accent"
+              className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-[0.6875rem] font-bold uppercase tracking-wide text-on-accent"
             >
               <QrCode className="h-3.5 w-3.5" />
               <span>Menü</span>

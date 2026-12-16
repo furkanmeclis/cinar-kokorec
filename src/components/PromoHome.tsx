@@ -42,7 +42,7 @@ export function PromoHome() {
   return (
     <div className="relative overflow-hidden">
       {/* 1. CINEMATIC CHARCOAL HERO (Always cinematic dark over video) */}
-      <section className="relative flex min-h-[min(92vh,760px)] items-center pt-24 pb-14 sm:pt-28 sm:pb-16 bg-[#0e0c0a] text-[#f4efe6]">
+      <section className="relative flex min-h-[min(92vh,47.5rem)] items-center pt-24 pb-14 sm:pt-28 sm:pb-16 bg-[#0e0c0a] text-[#f4efe6]">
         {/* Background Video + Dark Editorial Vignette */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-[#0e0c0a]">
           <video
@@ -66,7 +66,7 @@ export function PromoHome() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-accent/45 bg-[#171310]/85 px-4 py-1.5 backdrop-blur-md">
                 <span className="h-2 w-2 rounded-full bg-accent animate-accent" />
-                <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f4efe6]">
+                <span className="font-mono-tabular text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-[#f4efe6]">
                   Bursa • Est. 1991 • Odun Ateşinde Kokoreç
                 </span>
               </div>
@@ -137,7 +137,7 @@ export function PromoHome() {
                   ))}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0e0c0a] via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
-                    <span className="font-mono-tabular inline-block rounded-md bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-on-accent">
+                    <span className="font-mono-tabular inline-block rounded-md bg-accent px-2.5 py-0.5 text-[0.625rem] font-bold uppercase tracking-widest text-on-accent">
                       {siteData.slides[activeSlide].kicker}
                     </span>
                     <h2 className="font-display mt-2 text-2xl font-bold uppercase leading-tight text-[#f4efe6]">
@@ -162,10 +162,10 @@ export function PromoHome() {
                           : "border-[rgba(244,239,230,0.08)] bg-[#0e0c0a]/60 text-[#84796c] hover:text-[#b6ab9c]"
                       }`}
                     >
-                      <div className="font-mono-tabular text-[10px] text-leaf-soft">
+                      <div className="font-mono-tabular text-[0.625rem] text-leaf-soft">
                         0{idx + 1}
                       </div>
-                      <div className="truncate text-[11px] font-semibold">
+                      <div className="truncate text-[0.6875rem] font-semibold">
                         {slide.kicker.split("•")[0].trim()}
                       </div>
                     </button>
@@ -213,7 +213,7 @@ export function PromoHome() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
                   <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/65 px-3.5 py-1 backdrop-blur-md">
                     <span className="h-2 w-2 rounded-full bg-accent" />
-                    <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#f4efe6]">
+                    <span className="font-mono-tabular text-[0.6875rem] font-semibold uppercase tracking-wider text-[#f4efe6]">
                       {branch.badge}
                     </span>
                   </div>
@@ -326,7 +326,7 @@ export function PromoHome() {
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <span className="text-[11px] uppercase tracking-wider text-theme-dim">
+                      <span className="text-[0.6875rem] uppercase tracking-wider text-theme-dim">
                         {item.categoryName}
                       </span>
                       <h3 className="font-display mt-1 text-2xl font-bold uppercase text-theme-ink group-hover:text-accent transition-colors">

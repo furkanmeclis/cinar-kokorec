@@ -72,6 +72,18 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* Large monitors: widen the content column, then scale the whole rem-based
+   layout with the screen. The vh cap keeps ultrawide screens readable. */
+@media (min-width: 1800px) {
+  :root {
+    --container-6xl: 84rem;
+    --container-7xl: 96rem;
+  }
+  html {
+    font-size: max(100%, min(0.78125vw, 1.5vh));
+  }
+}
+
 /* Semantic Theme Surface & Typography Utilities */
 .bg-theme-canvas {
   background-color: var(--bg-obsidian);

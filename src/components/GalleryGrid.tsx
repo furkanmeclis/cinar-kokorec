@@ -65,7 +65,7 @@ export function GalleryGrid({
               <div className="absolute inset-0 bg-gradient-to-t from-[#0e0c0a]/90 via-[#0e0c0a]/20 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
                 <div>
-                  <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-leaf-soft">
+                  <span className="font-mono-tabular text-[0.625rem] uppercase tracking-[0.2em] text-leaf-soft">
                     0{idx + 1} / Çınar Tezgah
                   </span>
                   <p className="mt-0.5 text-sm font-semibold text-[#f4efe6]">

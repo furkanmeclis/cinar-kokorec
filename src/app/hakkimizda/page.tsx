@@ -128,7 +128,7 @@ export default function HakkimizdaPage() {
                   />
                   <div>
                     <div className="text-sm font-bold text-theme-ink">{t.name}</div>
-                    <div className="text-[11px] text-theme-dim">Google Misafir Yorumu</div>
+                    <div className="text-[0.6875rem] text-theme-dim">Google Misafir Yorumu</div>
                   </div>
                 </div>
               </div>
