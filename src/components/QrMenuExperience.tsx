@@ -14,7 +14,6 @@ import {
   Eye,
   Check,
   Sparkles,
-  ArrowUpRight,
   Trash2,
   SlidersHorizontal,
 } from "lucide-react";
@@ -805,22 +804,22 @@ export function QrMenuExperience({
               setDrawerOpen(true);
               setWaiterMode(false);
             }}
-            className="ember-glow flex w-full items-center justify-between rounded-full border border-[#e85d04]/60 bg-glass-card px-5 py-3.5 text-theme-ink backdrop-blur-xl transition hover:border-[#ff7b1c]"
+            className="ember-glow flex w-full items-center justify-between gap-3 rounded-full border border-[#e85d04]/60 bg-theme-card px-5 py-3.5 text-theme-ink transition-colors hover:border-[#ff7b1c]"
           >
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e85d04] font-mono-tabular text-sm font-extrabold text-[#0e0c0a]">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e85d04] font-mono-tabular text-sm font-extrabold text-[#0e0c0a]">
                 {totalCount}
               </span>
-              <div className="text-left">
-                <div className="text-xs font-bold uppercase tracking-wider text-theme-ink">
-                  Masa Sipariş & Hesap Notum
+              <div className="min-w-0 text-left">
+                <div className="truncate text-sm font-semibold text-theme-ink">
+                  Masa Hesabım
                 </div>
-                <div className="text-[11px] text-theme-muted">
+                <div className="truncate text-[11px] text-theme-muted">
                   Garsona göster veya kişi başı böl
                 </div>
               </div>
             </div>
-            <div className="font-mono-tabular text-lg font-extrabold text-theme-ember">
+            <div className="shrink-0 whitespace-nowrap font-mono-tabular text-lg font-extrabold text-theme-ember">
               {formatTRY(totalPrice)}
             </div>
           </button>
@@ -1004,7 +1003,7 @@ export function QrMenuExperience({
                   <button
                     type="button"
                     onClick={() => setWaiterMode((v) => !v)}
-                    className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full py-3.5 text-xs font-bold uppercase tracking-wider transition ${
+                    className={`inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 text-[13px] font-semibold transition-colors ${
                       waiterMode
                         ? "bg-[#51af0e] text-[#0e0c0a] hover:bg-[#5fc23a]"
                         : "border border-[#51af0e]/50 bg-theme-card text-theme-ink hover:border-[#51af0e]"
@@ -1015,11 +1014,10 @@ export function QrMenuExperience({
                   </button>
                   <a
                     href={activeBranchData.phoneHref}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#e85d04] py-3.5 text-xs font-bold uppercase tracking-wider text-[#0e0c0a] transition hover:bg-[#ff7b1c]"
+                    className="inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#e85d04] px-2 text-[13px] font-semibold text-[#0e0c0a] transition-colors hover:bg-[#ff7b1c]"
                   >
                     <Phone className="h-3.5 w-3.5" />
                     <span>Şubeyi Ara</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>

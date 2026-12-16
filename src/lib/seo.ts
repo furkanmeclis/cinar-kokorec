@@ -100,7 +100,7 @@ export function organizationSchema() {
   };
 }
 
-/** WebSite schema with an in-site search action (helps Sitelinks search box). */
+/** WebSite schema. */
 export function websiteSchema() {
   return {
     "@context": "https://schema.org",
@@ -110,14 +110,6 @@ export function websiteSchema() {
     name: SITE_NAME,
     inLanguage: "tr-TR",
     publisher: { "@id": abs("/#organization") },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: abs("/menu?q={search_term_string}"),
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 

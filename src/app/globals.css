@@ -81,6 +81,12 @@ body {
 .bg-theme-footer {
   background-color: var(--bg-footer);
 }
+.bg-theme-ink {
+  background-color: var(--text-parchment);
+}
+.text-theme-canvas {
+  color: var(--bg-obsidian);
+}
 .text-theme-ink {
   color: var(--text-parchment);
 }
@@ -201,20 +207,16 @@ body {
   animation: emberPulse 2.8s ease-in-out infinite;
 }
 
-/* Subtle page entrance — a short fade and rise, re-triggered on each route
-   change. Disabled for users who prefer reduced motion. */
+/* Subtle page entrance, replayed on each route change. Opacity only: a
+   transform here would become the containing block for the fixed cart bar,
+   drawer and modal inside the page and detach them from the viewport. */
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .page-enter {
-    animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pageEnter 0.35s ease-out;
   }
 }
