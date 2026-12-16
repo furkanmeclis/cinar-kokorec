@@ -13,16 +13,16 @@ export default function GaleriPage() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#e85d04]/40 bg-[#171310] px-4 py-1.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#e85d04]/40 bg-theme-card px-4 py-1.5">
               <Camera className="h-3.5 w-3.5 text-[#e85d04]" />
-              <span className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-[#f4efe6]">
+              <span className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-theme-ink">
                 Tezgah & Sunum Arşivi
               </span>
             </div>
-            <h1 className="font-display text-5xl font-extrabold uppercase tracking-tight text-[#f4efe6] sm:text-6xl">
+            <h1 className="font-display text-5xl font-extrabold uppercase tracking-tight text-theme-ink sm:text-6xl">
               Galeri
             </h1>
-            <p className="text-base text-[#b6ab9c]">
+            <p className="text-base text-theme-muted">
               Lezzetli ve kaliteli Çınar Kokoreçleri — büyütmek için fotoğraflara tıklayın.
             </p>
           </div>

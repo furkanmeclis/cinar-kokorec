@@ -41,8 +41,8 @@ export function PromoHome() {
 
   return (
     <div className="relative overflow-hidden">
-      {/* 1. CINEMATIC CHARCOAL HERO */}
-      <section className="relative min-h-[92vh] flex items-end pt-28 pb-16 sm:pb-24">
+      {/* 1. CINEMATIC CHARCOAL HERO (Always cinematic dark over video) */}
+      <section className="relative min-h-[92vh] flex items-end pt-28 pb-16 sm:pb-24 bg-[#0e0c0a] text-[#f4efe6]">
         {/* Background Video + Dark Editorial Vignette */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-[#0e0c0a]">
           <video
@@ -178,20 +178,20 @@ export function PromoHome() {
       </section>
 
       {/* 2. BRANCH QR MENU GATE — TWO BRANCHES, ONE ADDRESS */}
-      <section className="relative border-t border-[rgba(244,239,230,0.09)] bg-[#13100d] py-20">
+      <section className="relative border-t border-theme bg-theme-section py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-12">
             <div>
-              <span className="font-mono-tabular text-xs uppercase tracking-[0.22em] text-[#e85d04]">
+              <span className="font-mono-tabular text-xs uppercase tracking-[0.22em] text-theme-ember">
                 Tek Adreste Canlı QR Menü
               </span>
-              <h2 className="font-display mt-2 text-4xl font-bold uppercase tracking-tight text-[#f4efe6] sm:text-5xl">
+              <h2 className="font-display mt-2 text-4xl font-bold uppercase tracking-tight text-theme-ink sm:text-5xl">
                 Şubeni Seç, Masadan Keşfet
               </h2>
             </div>
             <Link
               href="/menu"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#d99b26] hover:text-[#f4efe6] transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-theme-cumin hover:text-theme-ink transition-colors"
             >
               <span>Tüm Menü & Masa Hesaplayıcı</span>
               <ArrowRight className="h-4 w-4" />
@@ -202,16 +202,16 @@ export function PromoHome() {
             {[duacinari, ozluce].map((branch) => (
               <div
                 key={branch.id}
-                className="group relative overflow-hidden rounded-3xl border border-[rgba(244,239,230,0.12)] bg-[#171310] transition-all duration-300 hover:border-[#e85d04]/60"
+                className="group relative overflow-hidden rounded-3xl border border-theme bg-theme-card transition-all duration-300 hover:border-[#e85d04]/60"
               >
-                <div className="relative h-64 overflow-hidden">
+                <div className="relative h-64 overflow-hidden bg-[#0e0c0a]">
                   <img
                     src={branch.heroImage}
                     alt={branch.name}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#171310] via-[#171310]/45 to-transparent" />
-                  <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/60 px-3.5 py-1 backdrop-blur-md">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
+                  <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/65 px-3.5 py-1 backdrop-blur-md">
                     <span className="h-2 w-2 rounded-full bg-[#51af0e]" />
                     <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-[#f4efe6]">
                       {branch.badge}
@@ -225,23 +225,23 @@ export function PromoHome() {
                 <div className="p-6 sm:p-8 space-y-5">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <div className="text-xs uppercase tracking-widest text-[#d99b26]">
+                      <div className="text-xs uppercase tracking-widest text-theme-cumin">
                         {branch.subtitle}
                       </div>
-                      <h3 className="font-display mt-1 text-3xl font-bold uppercase text-[#f4efe6]">
+                      <h3 className="font-display mt-1 text-3xl font-bold uppercase text-theme-ink">
                         {branch.name}
                       </h3>
                     </div>
                     <a
                       href={branch.phoneHref}
-                      className="inline-flex items-center gap-2 rounded-full border border-[rgba(244,239,230,0.16)] bg-[#0e0c0a] px-4 py-2 font-mono-tabular text-xs font-semibold text-[#f4efe6] hover:border-[#51af0e] hover:text-[#51af0e]"
+                      className="inline-flex items-center gap-2 rounded-full border border-theme bg-theme-canvas px-4 py-2 font-mono-tabular text-xs font-semibold text-theme-ink hover:border-[#51af0e] hover:text-theme-cinar"
                     >
                       <Phone className="h-3.5 w-3.5 text-[#51af0e]" />
                       {branch.phone}
                     </a>
                   </div>
 
-                  <p className="flex items-start gap-2 text-sm text-[#b6ab9c]">
+                  <p className="flex items-start gap-2 text-sm text-theme-muted">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e85d04]" />
                     <span>{branch.address}</span>
                   </p>
@@ -251,7 +251,7 @@ export function PromoHome() {
                     {branch.categories.map((cat) => (
                       <span
                         key={cat.slug}
-                        className="rounded-lg border border-[rgba(244,239,230,0.09)] bg-[#0e0c0a]/70 px-3 py-1 text-xs text-[#b6ab9c]"
+                        className="rounded-lg border border-theme bg-theme-canvas px-3 py-1 text-xs text-theme-muted"
                       >
                         {cat.name} ({cat.count})
                       </span>
@@ -270,7 +270,7 @@ export function PromoHome() {
                       href={branch.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(244,239,230,0.16)] px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#f4efe6] hover:border-[#d99b26]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-theme px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-theme-ink hover:border-[#e85d04]"
                     >
                       <span>Yol Tarifi</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -284,20 +284,20 @@ export function PromoHome() {
       </section>
 
       {/* 3. SIGNATURE FLAVORS PREVIEW */}
-      <section className="relative border-t border-[rgba(244,239,230,0.09)] bg-[#0e0c0a] py-20">
+      <section className="relative border-t border-theme bg-theme-canvas py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-12">
             <div>
-              <span className="font-mono-tabular text-xs uppercase tracking-[0.22em] text-[#d99b26]">
+              <span className="font-mono-tabular text-xs uppercase tracking-[0.22em] text-theme-cumin">
                 Tezgahtan Masanıza
               </span>
-              <h2 className="font-display mt-2 text-4xl font-bold uppercase text-[#f4efe6] sm:text-5xl">
+              <h2 className="font-display mt-2 text-4xl font-bold uppercase text-theme-ink sm:text-5xl">
                 İmza Lezzetlerimiz
               </h2>
             </div>
             <Link
               href="/menu"
-              className="inline-flex items-center gap-2 rounded-full border border-[rgba(244,239,230,0.16)] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#f4efe6] hover:border-[#e85d04] hover:text-[#e85d04]"
+              className="inline-flex items-center gap-2 rounded-full border border-theme px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-theme-ink hover:border-[#e85d04] hover:text-theme-ember"
             >
               <span>Tüm Fiyat Listesi</span>
               <ChevronRight className="h-4 w-4" />
@@ -311,7 +311,7 @@ export function PromoHome() {
                 <Link
                   key={item.id}
                   href={`/menu/duacinari`}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-[rgba(244,239,230,0.1)] bg-[#171310] transition-all hover:-translate-y-1 hover:border-[#e85d04]/60"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-theme bg-theme-card transition-all hover:-translate-y-1 hover:border-[#e85d04]/60"
                 >
                   <div className="relative aspect-square overflow-hidden bg-[#0e0c0a]">
                     <img
@@ -326,17 +326,17 @@ export function PromoHome() {
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <span className="text-[11px] uppercase tracking-wider text-[#84796c]">
+                      <span className="text-[11px] uppercase tracking-wider text-theme-dim">
                         {item.categoryName}
                       </span>
-                      <h3 className="font-display mt-1 text-2xl font-bold uppercase text-[#f4efe6] group-hover:text-[#e85d04] transition-colors">
+                      <h3 className="font-display mt-1 text-2xl font-bold uppercase text-theme-ink group-hover:text-[#e85d04] transition-colors">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[#b6ab9c] line-clamp-2">
+                      <p className="mt-2 text-xs leading-relaxed text-theme-muted line-clamp-2">
                         {item.description}
                       </p>
                     </div>
-                    <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-[#d99b26]">
+                    <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-theme-cumin">
                       <span>Menüde İncele</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </div>
@@ -349,11 +349,11 @@ export function PromoHome() {
       </section>
 
       {/* 4. HERITAGE & TESTIMONIALS */}
-      <section className="relative border-t border-[rgba(244,239,230,0.09)] bg-[#13100d] py-20">
+      <section className="relative border-t border-theme bg-theme-section py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-3xl border border-[rgba(244,239,230,0.14)] bg-[#171310] p-2.5">
+              <div className="relative overflow-hidden rounded-3xl border border-theme bg-theme-card p-2.5">
                 <img
                   src={siteData.about.image}
                   alt="Çınar Kokoreç Tezgah"
@@ -373,13 +373,13 @@ export function PromoHome() {
 
             <div className="lg:col-span-7 space-y-8">
               <div>
-                <span className="font-mono-tabular text-xs uppercase tracking-[0.22em] text-[#e85d04]">
+                <span className="font-mono-tabular text-xs uppercase tracking-[0.22em] text-theme-ember">
                   Misyon & Vizyon
                 </span>
-                <h2 className="font-display mt-2 text-4xl font-bold uppercase text-[#f4efe6] sm:text-5xl">
+                <h2 className="font-display mt-2 text-4xl font-bold uppercase text-theme-ink sm:text-5xl">
                   1991’den Beri Ödün Vermeyen Ustalık
                 </h2>
-                <div className="mt-5 space-y-4 text-base leading-relaxed text-[#b6ab9c]">
+                <div className="mt-5 space-y-4 text-base leading-relaxed text-theme-muted">
                   {siteData.about.paragraphs.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
@@ -391,25 +391,25 @@ export function PromoHome() {
                 {siteData.testimonials.map((t) => (
                   <div
                     key={t.name}
-                    className="flex flex-col justify-between rounded-2xl border border-[rgba(244,239,230,0.1)] bg-[#171310] p-5"
+                    className="flex flex-col justify-between rounded-2xl border border-theme bg-theme-card p-5"
                   >
                     <div>
-                      <div className="flex items-center gap-1 text-[#d99b26]">
+                      <div className="flex items-center gap-1 text-theme-cumin">
                         {Array.from({ length: t.rating }).map((_, idx) => (
                           <Star key={idx} className="h-3.5 w-3.5 fill-current" />
                         ))}
                       </div>
-                      <p className="mt-3 text-xs leading-relaxed text-[#b6ab9c]">
+                      <p className="mt-3 text-xs leading-relaxed text-theme-muted">
                         “{t.quote}”
                       </p>
                     </div>
-                    <div className="mt-4 flex items-center gap-3 border-t border-white/5 pt-3">
+                    <div className="mt-4 flex items-center gap-3 border-t border-theme pt-3">
                       <img
                         src={t.avatar}
                         alt={t.name}
                         className="h-9 w-9 rounded-full object-cover border border-[#e85d04]/40"
                       />
-                      <span className="text-xs font-semibold text-[#f4efe6]">{t.name}</span>
+                      <span className="text-xs font-semibold text-theme-ink">{t.name}</span>
                     </div>
                   </div>
                 ))}
@@ -418,7 +418,7 @@ export function PromoHome() {
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href="/hakkimizda"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#f4efe6] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#0e0c0a] hover:bg-[#e85d04]"
+                  className="inline-flex items-center gap-2 rounded-full bg-theme-ink px-6 py-3 text-xs font-bold uppercase tracking-wider text-theme-canvas hover:bg-[#e85d04] hover:text-[#0e0c0a] transition-colors"
                 >
                   <span>Hikayemizi Oku</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -427,7 +427,7 @@ export function PromoHome() {
                   href={siteData.about.googleReviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#d99b26] hover:text-[#f4efe6]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-theme-cumin hover:text-theme-ink"
                 >
                   <span>Tüm Google Yorumları</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -439,19 +439,19 @@ export function PromoHome() {
       </section>
 
       {/* 5. WHOLESALE (TOPTAN KOKOREÇ) CRAFT STRIP */}
-      <section className="relative border-t border-[rgba(244,239,230,0.09)] bg-[#0e0c0a] py-20">
+      <section className="relative border-t border-theme bg-theme-canvas py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-3xl border border-[rgba(232,93,4,0.3)] bg-gradient-to-br from-[#1d1612] via-[#171310] to-[#0e0c0a] p-8 sm:p-12">
+          <div className="overflow-hidden rounded-3xl border border-[rgba(232,93,4,0.3)] bg-theme-card p-8 sm:p-12">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6 space-y-4">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#e85d04]/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#ff8b3d]">
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#e85d04]/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-theme-ember">
                   <Flame className="h-3.5 w-3.5" />
-                  <span>İşletmeler & Toptan Tedari̇k</span>
+                  <span>İşletmeler & Toptan Tedarik</span>
                 </div>
-                <h2 className="font-display text-4xl font-bold uppercase text-[#f4efe6] sm:text-5xl">
+                <h2 className="font-display text-4xl font-bold uppercase text-theme-ink sm:text-5xl">
                   Çınar Toptan Kokoreç
                 </h2>
-                <p className="text-sm leading-relaxed text-[#b6ab9c] sm:text-base">
+                <p className="text-sm leading-relaxed text-theme-muted sm:text-base">
                   Atom kokoreçten büyük tam kokorece, çiğ sarımdan pişmiş ve dilimli vakumlu
                   ürünlere kadar işletmeniz için hijyenik üretim ve düzenli sevkiyat.
                 </p>
@@ -470,13 +470,13 @@ export function PromoHome() {
                 {siteData.wholesaleCatalog[0].items.map((w) => (
                   <div
                     key={w.name}
-                    className="rounded-2xl border border-[rgba(244,239,230,0.1)] bg-[#0e0c0a]/75 p-4"
+                    className="rounded-2xl border border-theme bg-theme-canvas p-4"
                   >
-                    <div className="flex items-center gap-2 text-sm font-bold text-[#f4efe6]">
-                      <UtensilsCrossed className="h-3.5 w-3.5 text-[#d99b26]" />
+                    <div className="flex items-center gap-2 text-sm font-bold text-theme-ink">
+                      <UtensilsCrossed className="h-3.5 w-3.5 text-theme-cumin" />
                       <span>{w.name}</span>
                     </div>
-                    <p className="mt-1 font-mono-tabular text-xs text-[#84796c]">{w.spec}</p>
+                    <p className="mt-1 font-mono-tabular text-xs text-theme-dim">{w.spec}</p>
                   </div>
                 ))}
               </div>
@@ -486,20 +486,20 @@ export function PromoHome() {
       </section>
 
       {/* 6. GALLERY PREVIEW */}
-      <section className="relative border-t border-[rgba(244,239,230,0.09)] bg-[#13100d] py-20">
+      <section className="relative border-t border-theme bg-theme-section py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-10">
             <div>
-              <span className="font-mono-tabular text-xs uppercase tracking-[0.22em] text-[#d99b26]">
+              <span className="font-mono-tabular text-xs uppercase tracking-[0.22em] text-theme-cumin">
                 Mutfaktan Kareler
               </span>
-              <h2 className="font-display mt-2 text-4xl font-bold uppercase text-[#f4efe6] sm:text-5xl">
+              <h2 className="font-display mt-2 text-4xl font-bold uppercase text-theme-ink sm:text-5xl">
                 Tezgah & Lezzet Galerisi
               </h2>
             </div>
             <Link
               href="/galeri"
-              className="inline-flex items-center gap-2 rounded-full border border-[rgba(244,239,230,0.16)] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#f4efe6] hover:border-[#e85d04] hover:text-[#e85d04]"
+              className="inline-flex items-center gap-2 rounded-full border border-theme px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-theme-ink hover:border-[#e85d04] hover:text-theme-ember"
             >
               <Sparkles className="h-3.5 w-3.5 text-[#e85d04]" />
               <span>Tüm Galeriyi Gör (9)</span>

@@ -13,16 +13,16 @@ export default function HakkimizdaPage() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Header */}
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#e85d04]/40 bg-[#171310] px-4 py-1.5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#e85d04]/40 bg-theme-card px-4 py-1.5">
             <Flame className="h-3.5 w-3.5 text-[#e85d04]" />
-            <span className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-[#f4efe6]">
+            <span className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-theme-ink">
               1991’den Bugüne • Çınar Kokoreç
             </span>
           </div>
-          <h1 className="font-display text-5xl font-extrabold uppercase tracking-tight text-[#f4efe6] sm:text-6xl">
+          <h1 className="font-display text-5xl font-extrabold uppercase tracking-tight text-theme-ink sm:text-6xl">
             {siteData.about.title}
           </h1>
-          <p className="text-base text-[#b6ab9c] sm:text-lg">
+          <p className="text-base text-theme-muted sm:text-lg">
             {siteData.about.subtitle}
           </p>
         </div>
@@ -30,31 +30,31 @@ export default function HakkimizdaPage() {
         {/* Mission & Counter Image */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-6">
-            <h2 className="font-display text-4xl font-bold uppercase text-[#f4efe6]">
+            <h2 className="font-display text-4xl font-bold uppercase text-theme-ink">
               Misyon <span className="text-[#e85d04]">& Vizyon</span>
             </h2>
-            <div className="space-y-4 text-base leading-relaxed text-[#b6ab9c]">
+            <div className="space-y-4 text-base leading-relaxed text-theme-muted">
               {siteData.about.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
             </div>
 
             <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[rgba(244,239,230,0.1)] bg-[#171310] p-5">
-                <ShieldCheck className="h-6 w-6 text-[#51af0e]" />
-                <h3 className="font-display mt-3 text-xl font-bold uppercase text-[#f4efe6]">
+              <div className="rounded-2xl border border-theme bg-theme-card p-5">
+                <ShieldCheck className="h-6 w-6 text-theme-cinar" />
+                <h3 className="font-display mt-3 text-xl font-bold uppercase text-theme-ink">
                   Tam Hijyen Standartı
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#b6ab9c]">
+                <p className="mt-1 text-xs leading-relaxed text-theme-muted">
                   Modern altyapı, günlük taze sarım ve kontrollü soğuk zincir süreçleri.
                 </p>
               </div>
-              <div className="rounded-2xl border border-[rgba(244,239,230,0.1)] bg-[#171310] p-5">
-                <Award className="h-6 w-6 text-[#d99b26]" />
-                <h3 className="font-display mt-3 text-xl font-bold uppercase text-[#f4efe6]">
+              <div className="rounded-2xl border border-theme bg-theme-card p-5">
+                <Award className="h-6 w-6 text-theme-cumin" />
+                <h3 className="font-display mt-3 text-xl font-bold uppercase text-theme-ink">
                   35 Yıllık Tecrübe
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#b6ab9c]">
+                <p className="mt-1 text-xs leading-relaxed text-theme-muted">
                   Bursa Duaçınarı merkezden Özlüce’ye uzanan köklü lezzet geleneği.
                 </p>
               </div>
@@ -72,7 +72,7 @@ export default function HakkimizdaPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-3xl border border-[rgba(244,239,230,0.14)] bg-[#171310] p-3">
+            <div className="overflow-hidden rounded-3xl border border-theme bg-theme-card p-3">
               <img
                 src={siteData.about.image}
                 alt="Çınar Kokoreç Tezgah"
@@ -83,13 +83,13 @@ export default function HakkimizdaPage() {
         </div>
 
         {/* Testimonials */}
-        <div className="space-y-8 border-t border-[rgba(244,239,230,0.1)] pt-16">
+        <div className="space-y-8 border-t border-theme pt-16">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-[#d99b26]">
+              <span className="font-mono-tabular text-xs uppercase tracking-[0.2em] text-theme-cumin">
                 Misafir Deneyimleri
               </span>
-              <h2 className="font-display mt-1 text-4xl font-bold uppercase text-[#f4efe6]">
+              <h2 className="font-display mt-1 text-4xl font-bold uppercase text-theme-ink">
                 Çınar Kokoreç Hakkında Söylenenler
               </h2>
             </div>
@@ -97,7 +97,7 @@ export default function HakkimizdaPage() {
               href={siteData.about.googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[rgba(244,239,230,0.16)] bg-[#171310] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#f4efe6] hover:border-[#e85d04]"
+              className="inline-flex items-center gap-2 rounded-full border border-theme bg-theme-card px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-theme-ink hover:border-[#e85d04]"
             >
               <span>Tüm Google Yorumları</span>
               <ArrowUpRight className="h-4 w-4 text-[#e85d04]" />
@@ -108,27 +108,27 @@ export default function HakkimizdaPage() {
             {siteData.testimonials.map((t) => (
               <div
                 key={t.name}
-                className="flex flex-col justify-between rounded-3xl border border-[rgba(244,239,230,0.1)] bg-[#171310] p-7"
+                className="flex flex-col justify-between rounded-3xl border border-theme bg-theme-card p-7"
               >
                 <div>
-                  <div className="flex items-center gap-1 text-[#d99b26]">
+                  <div className="flex items-center gap-1 text-theme-cumin">
                     {Array.from({ length: t.rating }).map((_, idx) => (
                       <Star key={idx} className="h-4 w-4 fill-current" />
                     ))}
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-[#b6ab9c]">
+                  <p className="mt-4 text-sm leading-relaxed text-theme-muted">
                     “{t.quote}”
                   </p>
                 </div>
-                <div className="mt-6 flex items-center gap-3.5 border-t border-white/10 pt-4">
+                <div className="mt-6 flex items-center gap-3.5 border-t border-theme pt-4">
                   <img
                     src={t.avatar}
                     alt={t.name}
                     className="h-11 w-11 rounded-full object-cover border border-[#e85d04]/50"
                   />
                   <div>
-                    <div className="text-sm font-bold text-[#f4efe6]">{t.name}</div>
-                    <div className="text-[11px] text-[#84796c]">Google Misafir Yorumu</div>
+                    <div className="text-sm font-bold text-theme-ink">{t.name}</div>
+                    <div className="text-[11px] text-theme-dim">Google Misafir Yorumu</div>
                   </div>
                 </div>
               </div>

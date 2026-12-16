@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -39,12 +40,21 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
     >
-      <body className="min-h-screen bg-[#0e0c0a] text-[#f4efe6] antialiased selection:bg-[#e85d04] selection:text-[#0e0c0a]">
-        <SiteHeader />
-        <main className="min-h-screen">{children}</main>
-        <SiteFooter />
+      <body className="min-h-screen bg-theme-canvas text-theme-ink antialiased selection:bg-[#e85d04] selection:text-white">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('cinar-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
+          }}
+        />
+        <ThemeProvider>
+          <SiteHeader />
+          <main className="min-h-screen">{children}</main>
+          <SiteFooter />
+        </ThemeProvider>
       </body>
     </html>
   );

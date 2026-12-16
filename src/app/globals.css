@@ -1,19 +1,48 @@
 @import "tailwindcss";
 
-:root {
+:root,
+[data-theme="dark"] {
   --bg-obsidian: #0e0c0a;
+  --bg-section: #13100d;
   --bg-iron: #171310;
   --bg-card: #1d1814;
   --bg-elevated: #261f1a;
+  --bg-footer: #0b0908;
   --text-parchment: #f4efe6;
   --text-muted: #b6ab9c;
   --text-dim: #84796c;
   --accent-ember: #e85d04;
   --accent-ember-hot: #ff7b1c;
+  --accent-ember-text: #ff8b3d;
   --accent-cumin: #d99b26;
   --accent-cinar: #51af0e;
   --border-hairline: rgba(244, 239, 230, 0.11);
   --border-ember: rgba(232, 93, 4, 0.45);
+  --grain-dot: rgba(244, 239, 230, 0.04);
+  --thumb-bg: #332a23;
+  --shadow-card: 0 12px 32px -18px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="light"] {
+  --bg-obsidian: #faf6ee;
+  --bg-section: #f2ebe0;
+  --bg-iron: #ffffff;
+  --bg-card: #fffdf9;
+  --bg-elevated: #ede3d4;
+  --bg-footer: #ece2d3;
+  --text-parchment: #1a1512;
+  --text-muted: #554a3f;
+  --text-dim: #786b5e;
+  --accent-ember: #e85d04;
+  --accent-ember-hot: #d45000;
+  --accent-ember-text: #c24600;
+  --accent-cumin: #a66f06;
+  --accent-cinar: #3f8c08;
+  --border-hairline: rgba(26, 21, 18, 0.12);
+  --border-ember: rgba(232, 93, 4, 0.45);
+  --grain-dot: rgba(26, 21, 18, 0.045);
+  --thumb-bg: #d4c8b8;
+  --shadow-card: 0 14px 36px -20px rgba(42, 28, 15, 0.16);
 }
 
 html {
@@ -22,6 +51,7 @@ html {
   color: var(--text-parchment);
   overflow-x: clip;
   max-width: 100%;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body {
@@ -31,6 +61,46 @@ body {
   overflow-x: clip;
   max-width: 100%;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Semantic Theme Surface & Typography Utilities */
+.bg-theme-canvas {
+  background-color: var(--bg-obsidian);
+}
+.bg-theme-section {
+  background-color: var(--bg-section);
+}
+.bg-theme-card {
+  background-color: var(--bg-iron);
+  box-shadow: var(--shadow-card);
+}
+.bg-theme-elevated {
+  background-color: var(--bg-elevated);
+}
+.bg-theme-footer {
+  background-color: var(--bg-footer);
+}
+.text-theme-ink {
+  color: var(--text-parchment);
+}
+.text-theme-muted {
+  color: var(--text-muted);
+}
+.text-theme-dim {
+  color: var(--text-dim);
+}
+.text-theme-ember {
+  color: var(--accent-ember-text);
+}
+.text-theme-cumin {
+  color: var(--accent-cumin);
+}
+.text-theme-cinar {
+  color: var(--accent-cinar);
+}
+.border-theme {
+  border-color: var(--border-hairline);
 }
 
 .font-display {
@@ -44,7 +114,7 @@ body {
 
 /* Subtle artisanal charcoal grain overlay */
 .charcoal-grain {
-  background-image: radial-gradient(rgba(244, 239, 230, 0.04) 1px, transparent 0);
+  background-image: radial-gradient(var(--grain-dot) 1px, transparent 0);
   background-size: 22px 22px;
 }
 
@@ -67,10 +137,10 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0e0c0a;
+  background: var(--bg-obsidian);
 }
 ::-webkit-scrollbar-thumb {
-  background: #332a23;
+  background: var(--thumb-bg);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {

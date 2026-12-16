@@ -52,7 +52,7 @@ export function GalleryGrid({
               key={item.src + idx}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`group relative overflow-hidden rounded-2xl border border-[rgba(244,239,230,0.1)] bg-[#171310] text-left focus:outline-none focus:ring-2 focus:ring-[#e85d04] ${
+              className={`group relative overflow-hidden rounded-2xl border border-theme bg-theme-card text-left focus:outline-none focus:ring-2 focus:ring-[#e85d04] ${
                 isFeature ? "sm:col-span-2 lg:col-span-1 aspect-[4/3]" : "aspect-[4/3]"
               }`}
             >
