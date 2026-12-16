@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Search,
   MapPin,
@@ -20,6 +22,7 @@ import {
 import menuRaw from "@/data/menu.json";
 import type { BranchId, CategorySlug, MenuDataset, MenuItem } from "@/types/menu";
 import { normalizeTurkish, formatTRY } from "@/lib/turkish";
+import { branchPath, branchTitle, itemPath, itemTitle } from "@/lib/menu";
 
 const menuData = menuRaw as MenuDataset;
 
@@ -45,18 +48,39 @@ const QUICK_TAGS = [
   { id: "durum", label: "Dürüm" },
 ];
 
+/** Real, crawlable link to a product page that opens in place on a plain click. */
+function ProductLink({
+  href,
+  onOpen,
+  ...rest
+}: { href: string; onOpen: () => void } & Omit<
+  React.AnchorHTMLAttributes<HTMLAnchorElement>,
+  "href" | "onClick"
+>) {
+  return (
+    <a
+      href={href}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        onOpen();
+      }}
+      {...rest}
+    />
+  );
+}
+
 export function QrMenuExperience({
   initialBranch,
 }: {
   initialBranch?: BranchId;
 }) {
-  const [selectedBranch, setSelectedBranch] = useState<BranchId | null>(
-    initialBranch ?? null
-  );
+  const router = useRouter();
+  const pathname = usePathname();
+  const selectedBranch: BranchId | null = initialBranch ?? null;
   const [activeCategory, setActiveCategory] = useState<CategorySlug | "all">("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [quickTag, setQuickTag] = useState("all");
-  const [modalItem, setModalItem] = useState<MenuItem | null>(null);
   const [modalNote, setModalNote] = useState("");
   const [cart, setCart] = useState<Record<string, TableCartEntry>>({});
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -64,30 +88,57 @@ export function QrMenuExperience({
   const [splitPeople, setSplitPeople] = useState(1);
   const [copiedMsg, setCopiedMsg] = useState(false);
 
+  // Links printed before branches had their own address: /menu?sube=ozluce
   useEffect(() => {
-    if (initialBranch) {
-      setSelectedBranch(initialBranch);
-      return;
-    }
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const sube = params.get("sube");
-      if (sube === "ozluce" || sube === "duacinari") {
-        setSelectedBranch(sube);
-      }
-    }
-  }, [initialBranch]);
+    if (initialBranch) return;
+    const sube = new URLSearchParams(window.location.search).get("sube");
+    if (sube === "ozluce" || sube === "duacinari") router.replace(branchPath(sube));
+  }, [initialBranch, router]);
 
   const activeBranchData = selectedBranch ? menuData.branches[selectedBranch] : null;
   const otherBranchId: BranchId = selectedBranch === "ozluce" ? "duacinari" : "ozluce";
 
-  const switchBranch = (branchId: BranchId) => {
-    setSelectedBranch(branchId);
-    setActiveCategory("all");
-    setSearchQuery("");
-    setQuickTag("all");
-    setCart({});
+  // The address decides which product is open: /menu/<branch>/<slug>/
+  const openSlug = pathname.split("/").filter(Boolean)[2];
+  const modalItem = useMemo(
+    () => activeBranchData?.items.find((i) => i.slug === openSlug) ?? null,
+    [activeBranchData, openSlug]
+  );
+  const openedInPlace = useRef(false);
+
+  const openItem = (item: MenuItem) => {
+    if (!selectedBranch) return;
+    openedInPlace.current = true;
+    window.history.pushState(null, "", itemPath(selectedBranch, item.slug));
   };
+
+  const closeItem = () => {
+    if (!selectedBranch) return;
+    if (openedInPlace.current) {
+      openedInPlace.current = false;
+      window.history.back();
+    } else {
+      window.history.pushState(null, "", branchPath(selectedBranch));
+    }
+  };
+
+  useEffect(() => {
+    if (!selectedBranch) return;
+    if (modalItem) setModalNote(PREP_NOTES[modalItem.category]?.[0] ?? "");
+    else openedInPlace.current = false;
+    document.title = modalItem
+      ? itemTitle(selectedBranch, modalItem)
+      : branchTitle(selectedBranch);
+  }, [modalItem, selectedBranch]);
+
+  useEffect(() => {
+    if (!modalItem) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeItem();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   // Filtered products
   const filteredItems = useMemo(() => {
@@ -193,7 +244,7 @@ export function QrMenuExperience({
     if (navigator.share && activeBranchData) {
       try {
         await navigator.share({
-          title: `Çınar Kokoreç — ${activeBranchData.name} QR Menü`,
+          title: document.title,
           url,
         });
         return;
@@ -212,9 +263,7 @@ export function QrMenuExperience({
   const crossBranchMatch = useMemo(() => {
     if (!modalItem || !selectedBranch) return null;
     const other = menuData.branches[otherBranchId];
-    return other.items.find(
-      (i) => normalizeTurkish(i.title) === normalizeTurkish(modalItem.title)
-    );
+    return other.items.find((i) => i.slug === modalItem.slug);
   }, [modalItem, selectedBranch, otherBranchId]);
 
   // 1. BRANCH SELECTOR VIEW (when /menu visited with no branch chosen)
@@ -243,10 +292,9 @@ export function QrMenuExperience({
             {(["ozluce", "duacinari"] as BranchId[]).map((bId) => {
               const branch = menuData.branches[bId];
               return (
-                <button
+                <Link
                   key={bId}
-                  type="button"
-                  onClick={() => switchBranch(bId)}
+                  href={branchPath(bId)}
                   className="group relative overflow-hidden rounded-3xl border border-theme bg-theme-card text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent"
                 >
                   <div className="relative h-72 overflow-hidden bg-[#0e0c0a]">
@@ -288,7 +336,7 @@ export function QrMenuExperience({
                       </span>
                     </div>
                   </div>
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -297,6 +345,8 @@ export function QrMenuExperience({
     );
   }
 
+  // One h1 per page: the open product, otherwise the branch
+  const BranchHeading = modalItem ? "p" : "h1";
   const favoriteItems = activeBranchData.items.filter((i) => i.isFavorite);
 
   return (
@@ -324,9 +374,9 @@ export function QrMenuExperience({
                     {activeBranchData.items.length} Ürün
                   </span>
                 </div>
-                <h1 className="font-display mt-1 text-3xl font-extrabold uppercase tracking-tight text-theme-ink sm:text-4xl">
+                <BranchHeading className="font-display mt-1 text-3xl font-extrabold uppercase tracking-tight text-theme-ink sm:text-4xl">
                   {activeBranchData.name} — QR Menü
-                </h1>
+                </BranchHeading>
                 <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-theme-muted">
                   <a
                     href={activeBranchData.mapUrl}
@@ -355,10 +405,10 @@ export function QrMenuExperience({
                   const b = menuData.branches[bId];
                   const active = bId === selectedBranch;
                   return (
-                    <button
+                    <Link
                       key={bId}
-                      type="button"
-                      onClick={() => switchBranch(bId)}
+                      href={branchPath(bId)}
+                      aria-current={active ? "page" : undefined}
                       className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
                         active
                           ? "bg-accent text-on-accent"
@@ -366,7 +416,7 @@ export function QrMenuExperience({
                       }`}
                     >
                       {b.shortName} ({b.items.length})
-                    </button>
+                    </Link>
                   );
                 })}
               </div>
@@ -417,12 +467,9 @@ export function QrMenuExperience({
                     key={item.id}
                     className="group relative w-64 shrink-0 snap-start overflow-hidden rounded-2xl border border-theme bg-theme-card transition hover:border-accent/60"
                   >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setModalItem(item);
-                        setModalNote(PREP_NOTES[item.category]?.[0] ?? "");
-                      }}
+                    <ProductLink
+                      href={itemPath(activeBranchData.id, item.slug)}
+                      onOpen={() => openItem(item)}
                       className="block w-full text-left"
                     >
                       <div className="relative h-36 overflow-hidden bg-[#0e0c0a]">
@@ -444,7 +491,7 @@ export function QrMenuExperience({
                           {item.title}
                         </h3>
                       </div>
-                    </button>
+                    </ProductLink>
 
                     <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
                       <span className="text-[0.6875rem] text-theme-dim">Masaya Ekle</span>
@@ -605,12 +652,9 @@ export function QrMenuExperience({
                       key={item.id}
                       className="group flex overflow-hidden rounded-2xl border border-theme bg-theme-card transition-all hover:border-accent/55"
                     >
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setModalItem(item);
-                          setModalNote(PREP_NOTES[item.category]?.[0] ?? "");
-                        }}
+                      <ProductLink
+                        href={itemPath(activeBranchData.id, item.slug)}
+                        onOpen={() => openItem(item)}
                         className="relative w-32 sm:w-36 shrink-0 overflow-hidden bg-[#0e0c0a]"
                       >
                         <img
@@ -625,15 +669,12 @@ export function QrMenuExperience({
                             Favori
                           </span>
                         )}
-                      </button>
+                      </ProductLink>
 
                       <div className="flex min-w-0 flex-1 flex-col justify-between p-4">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setModalItem(item);
-                            setModalNote(PREP_NOTES[item.category]?.[0] ?? "");
-                          }}
+                        <ProductLink
+                          href={itemPath(activeBranchData.id, item.slug)}
+                          onOpen={() => openItem(item)}
                           className="text-left"
                         >
                           <h3 className="font-display text-xl font-bold uppercase leading-tight text-theme-ink group-hover:text-accent transition-colors">
@@ -644,7 +685,7 @@ export function QrMenuExperience({
                               {item.description}
                             </p>
                           )}
-                        </button>
+                        </ProductLink>
 
                         <div className="mt-4 flex items-center justify-between gap-2 pt-2 border-t border-theme">
                           <span className="font-mono-tabular text-lg font-bold text-theme-accent">
@@ -696,15 +737,18 @@ export function QrMenuExperience({
       {modalItem && (
         <div
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-          onClick={() => setModalItem(null)}
+          onClick={closeItem}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={modalItem.fullName}
             className="relative w-full max-w-lg overflow-hidden rounded-t-3xl border border-theme bg-theme-card sm:rounded-3xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
-              onClick={() => setModalItem(null)}
+              onClick={closeItem}
               aria-label="Kapat"
               className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-[#f4efe6] backdrop-blur-md hover:bg-accent hover:text-on-accent"
             >
@@ -714,20 +758,20 @@ export function QrMenuExperience({
             <div className="relative h-64 bg-[#0e0c0a]">
               <img
                 src={modalItem.image}
-                alt={modalItem.title}
+                alt={modalItem.fullName}
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-              <div className="absolute bottom-4 left-6 right-6 flex items-end justify-between">
+              <div className="absolute bottom-4 left-6 right-6 flex items-end justify-between gap-4">
                 <div>
                   <span className="text-xs uppercase tracking-widest text-leaf-soft">
                     {modalItem.categoryName} • {activeBranchData.shortName}
                   </span>
-                  <h3 className="font-display text-3xl font-extrabold uppercase text-[#f4efe6]">
-                    {modalItem.title}
-                  </h3>
+                  <h1 className="font-display text-3xl font-extrabold uppercase text-[#f4efe6]">
+                    {modalItem.fullName}
+                  </h1>
                 </div>
-                <span className="font-mono-tabular rounded-full bg-accent px-4 py-1.5 text-lg font-extrabold text-on-accent">
+                <span className="font-mono-tabular shrink-0 whitespace-nowrap rounded-full bg-accent px-4 py-1.5 text-lg font-extrabold text-on-accent">
                   {modalItem.priceFormatted}
                 </span>
               </div>
@@ -746,9 +790,12 @@ export function QrMenuExperience({
                   {menuData.branches[otherBranchId].shortName} Şubesi Fiyatı:
                 </span>
                 {crossBranchMatch ? (
-                  <span className="font-mono-tabular font-semibold text-theme-accent">
-                    Mevcut • {crossBranchMatch.priceFormatted}
-                  </span>
+                  <Link
+                    href={itemPath(otherBranchId, crossBranchMatch.slug)}
+                    className="font-mono-tabular font-semibold text-theme-accent underline-offset-4 hover:underline"
+                  >
+                    {crossBranchMatch.priceFormatted}
+                  </Link>
                 ) : (
                   <span className="text-theme-dim">Sadece {activeBranchData.shortName}</span>
                 )}
@@ -783,7 +830,7 @@ export function QrMenuExperience({
                 type="button"
                 onClick={() => {
                   addToCart(modalItem, modalNote);
-                  setModalItem(null);
+                  closeItem();
                 }}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-4 text-sm font-bold uppercase tracking-wider text-on-accent transition hover:bg-accent-hot"
               >

@@ -14,6 +14,10 @@ export interface MenuItem {
   id: string;
   wpId: number;
   title: string;
+  /** Permanent URL segment. Never change it once published; equal across branches for the same product. */
+  slug: string;
+  /** Unambiguous name for page titles and structured data, e.g. "Yarım Ekmek Kokoreç". */
+  fullName: string;
   category: CategorySlug;
   categoryName: string;
   price: number;

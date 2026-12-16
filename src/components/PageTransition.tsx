@@ -4,14 +4,15 @@ import React from "react";
 import { usePathname } from "next/navigation";
 
 /**
- * Re-mounts its subtree on every route change (keyed by pathname) so the
- * `page-enter` CSS animation replays — a short fade-and-rise on each
- * navigation. Honours prefers-reduced-motion via the CSS media query.
+ * Re-mounts its subtree on every route change so the `page-enter` fade
+ * replays. Products open on top of their branch menu, so a branch and its
+ * products share one key: the cart and scroll position must survive.
  */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const key = pathname.split("/").filter(Boolean).slice(0, 2).join("/");
   return (
-    <div key={pathname} className="page-enter">
+    <div key={key} className="page-enter">
       {children}
     </div>
   );

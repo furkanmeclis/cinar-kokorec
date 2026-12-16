@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import siteData from "@/data/site.json";
 import menuData from "@/data/menu.json";
+import { itemPath } from "@/lib/menu";
 import { GalleryGrid } from "@/components/GalleryGrid";
 
 export function PromoHome() {
@@ -310,7 +311,7 @@ export function PromoHome() {
               return (
                 <Link
                   key={item.id}
-                  href={`/menu/duacinari`}
+                  href={itemPath("duacinari", item.slug)}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-theme bg-theme-card transition-all hover:-translate-y-1 hover:border-accent/60"
                 >
                   <div className="relative aspect-square overflow-hidden bg-[#0e0c0a]">
